@@ -1,0 +1,14 @@
+{
+  "id": "111418",
+  "name": "eBay Desktop Computers",
+  "attributes": [
+    { "key": "Screen_Size", "displayName": "Screen Size", "dataType": "string", "required": false },
+    { "key": "Color", "displayName": "Color", "dataType": "string", "required": false },
+    { "key": "RAM_Size", "displayName": "RAM Size", "dataType": "string", "required": true },
+    { "key": "Hard_Drive_Capacity", "displayName": "Hard Drive Capacity", "dataType": "string", "required": true },
+    { "key": "Processor", "displayName": "Processor", "dataType": "string", "required": true },
+    { "key": "Model", "displayName": "Model", "dataType": "string", "required": false },
+    { "key": "GPU", "displayName": "GPU", "dataType": "string", "required": false },
+    { "key": "Brand", "displayName": "Brand", "dataType": "string", "required": true }
+  ]
+}

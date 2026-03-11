@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ArrayOfInventoryVirtualResult xmlns="http://schemas.quipt.com/api" xmlns:i="http://www.w3.org/2001/XMLSchema-instance" xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+  <InventoryVirtualResult>
+    <Id>e3b2415e-7985-4b6e-914d-2800d6aa1129</Id>
+    <SKU>164302</SKU>
+    <Catalog>
+      <AltTitle>Lenovo ThinkCentre M80q (16GB RAM, 256GB SSD, i5-10500T 2.3GHz) Win11P, Black</AltTitle>
+      <Brand><Name>Lenovo</Name></Brand>
+      <Attributes>
+        <Attribute>
+          <Code>SCRNSIZE</Code>
+          <Name>Screen Size</Name>
+          <Value><a:string>0</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>GENERICCOLOR</Code>
+          <Name>Color</Name>
+          <Value><a:string>Black</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>RAMSIZE</Code>
+          <Name>RAM Size</Name>
+          <Value><a:string>16</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>HDSIZE</Code>
+          <Name>Hard Drive Size</Name>
+          <Value><a:string>256</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>CPUNUM</Code>
+          <Name>Processor</Name>
+          <Value><a:string>Intel Core i5-10500T</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>MODELNBR</Code>
+          <Name>Model Number</Name>
+          <Value><a:string>M80q</a:string></Value>
+        </Attribute>
+        <Attribute>
+          <Code>GPUMODEL</Code>
+          <Name>GPU Model</Name>
+          <Value><a:string>Intel UHD Graphics 630</a:string></Value>
+        </Attribute>
+      </Attributes>
+    </Catalog>
+  </InventoryVirtualResult>
+</ArrayOfInventoryVirtualResult>

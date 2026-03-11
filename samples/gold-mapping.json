@@ -1,0 +1,13 @@
+{
+  "description": "Gold standard mappings for benchmark evaluation. Format: targetKey -> expected sourceKey.",
+  "categoryId": "desktop-pcs",
+  "mappings": {
+    "Screen_Size": "SCRNSIZE",
+    "Color": "GENERICCOLOR",
+    "RAM_Size": "RAMSIZE",
+    "Hard_Drive_Capacity": "HDSIZE",
+    "Processor": "CPUNUM",
+    "Model": "MODELNBR",
+    "GPU": "GPUMODEL"
+  }
+}

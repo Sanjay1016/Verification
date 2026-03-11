@@ -1,0 +1,13 @@
+{
+  "id": "desktop-pcs",
+  "name": "Desktop Computers",
+  "attributes": [
+    { "key": "SCRNSIZE", "displayName": "Screen Size", "dataType": "number", "required": false, "unit": "inches" },
+    { "key": "GENERICCOLOR", "displayName": "Color", "dataType": "string", "required": false },
+    { "key": "RAMSIZE", "displayName": "RAM Size", "dataType": "number", "required": true, "unit": "GB" },
+    { "key": "HDSIZE", "displayName": "Hard Drive Size", "dataType": "number", "required": true, "unit": "GB" },
+    { "key": "CPUNUM", "displayName": "Processor", "dataType": "string", "required": true },
+    { "key": "MODELNBR", "displayName": "Model Number", "dataType": "string", "required": false },
+    { "key": "GPUMODEL", "displayName": "GPU Model", "dataType": "string", "required": false }
+  ]
+}

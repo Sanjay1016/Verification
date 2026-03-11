@@ -1,0 +1,30 @@
+{
+  "quiptSpec": {
+    "id": "desktop-pcs",
+    "name": "Desktop Computers",
+    "attributes": [
+      { "key": "SCRNSIZE", "displayName": "Screen Size", "dataType": "number", "required": false, "unit": "inches" },
+      { "key": "GENERICCOLOR", "displayName": "Color", "dataType": "string", "required": false },
+      { "key": "RAMSIZE", "displayName": "RAM Size", "dataType": "number", "required": true, "unit": "GB" },
+      { "key": "HDSIZE", "displayName": "Hard Drive Size", "dataType": "number", "required": true, "unit": "GB" },
+      { "key": "CPUNUM", "displayName": "Processor", "dataType": "string", "required": true },
+      { "key": "MODELNBR", "displayName": "Model Number", "dataType": "string", "required": false },
+      { "key": "GPUMODEL", "displayName": "GPU Model", "dataType": "string", "required": false }
+    ]
+  },
+  "channelSpec": {
+    "id": "111418",
+    "name": "eBay Desktop Computers",
+    "attributes": [
+      { "key": "Screen_Size", "displayName": "Screen Size", "dataType": "string", "required": false },
+      { "key": "Color", "displayName": "Color", "dataType": "string", "required": false },
+      { "key": "RAM_Size", "displayName": "RAM Size", "dataType": "string", "required": true },
+      { "key": "Hard_Drive_Capacity", "displayName": "Hard Drive Capacity", "dataType": "string", "required": true },
+      { "key": "Processor", "displayName": "Processor", "dataType": "string", "required": true },
+      { "key": "Model", "displayName": "Model", "dataType": "string", "required": false },
+      { "key": "GPU", "displayName": "GPU", "dataType": "string", "required": false },
+      { "key": "Brand", "displayName": "Brand", "dataType": "string", "required": true }
+    ]
+  },
+  "sampleCatalogXml": "<ArrayOfInventoryVirtualResult xmlns=\"http://schemas.quipt.com/api\" xmlns:a=\"http://schemas.microsoft.com/2003/10/Serialization/Arrays\"><InventoryVirtualResult><Catalog><Brand><Name>Lenovo</Name></Brand><Attributes><Attribute><Code>SCRNSIZE</Code><Value><a:string>0</a:string></Value></Attribute><Attribute><Code>GENERICCOLOR</Code><Value><a:string>Black</a:string></Value></Attribute><Attribute><Code>RAMSIZE</Code><Value><a:string>16</a:string></Value></Attribute><Attribute><Code>HDSIZE</Code><Value><a:string>256</a:string></Value></Attribute><Attribute><Code>CPUNUM</Code><Value><a:string>Intel Core i5-10500T</a:string></Value></Attribute><Attribute><Code>MODELNBR</Code><Value><a:string>M80q</a:string></Value></Attribute><Attribute><Code>GPUMODEL</Code><Value><a:string>Intel UHD 630</a:string></Value></Attribute></Attributes></Catalog></InventoryVirtualResult></ArrayOfInventoryVirtualResult>"
+}

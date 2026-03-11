@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>QuiptMapping.Api</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="QuiptMapping.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\config\synonyms.json" Link="config\synonyms.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\config\abbreviations.json" Link="config\abbreviations.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\QuiptMapping.Adapters\QuiptMapping.Adapters.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Domain\QuiptMapping.Domain.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Inference\QuiptMapping.Inference.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Validation\QuiptMapping.Validation.csproj" />
+    <ProjectReference Include="..\QuiptMapping.XsltGen\QuiptMapping.XsltGen.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+{
+  "groups": [
+    ["color", "colour", "colors", "colours", "finish", "hue", "finishes"],
+    ["screen", "display", "monitor", "diagonal", "scrnsize", "screensize"],
+    ["screen size", "display size", "diagonal size", "screen dimension"],
+    ["storage", "capacity", "hdsize", "storsize", "hard drive", "harddisk", "ssd", "hdd"],
+    ["weight", "mass", "itemweight", "shipping weight"],
+    ["height", "length", "width", "depth", "dimensions"],
+    ["resolution", "maxres", "nativeres", "display resolution", "screen resolution"],
+    ["brand", "manufacturer", "make", "maker"],
+    ["model", "model number", "modelnbr", "modelnumber", "mpn", "part number"],
+    ["ram", "memory", "ramsize", "system memory"],
+    ["processor", "cpu", "cpunum", "chip"],
+    ["gpu", "graphics", "gpumodel", "graphics card", "video card"],
+    ["quantity", "qty", "qnty", "amount"],
+    ["condition", "item condition", "cond"],
+    ["warranty", "warranties"],
+    ["connectivity", "connections", "ports"],
+    ["operating system", "os", "operating system"],
+    ["battery", "batteries"]
+  ]
+}
