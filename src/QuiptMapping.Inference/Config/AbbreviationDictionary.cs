@@ -2,6 +2,8 @@ using System.Text.Json;
 
 namespace QuiptMapping.Inference.Config;
 
+// JSON-backed abbreviation table used before synonym canonicalization in NormalizationPipeline.
+
 /// <summary>
 /// Loads and provides abbreviation expansion from a JSON config file.
 /// </summary>
@@ -38,6 +40,7 @@ public class AbbreviationDictionary
     /// </summary>
     public static AbbreviationDictionary LoadFromJson(string json)
     {
+        // Accept root.abbreviations object of string→expansion pairs (lowercased).
         using var doc = JsonDocument.Parse(json);
         var root = doc.RootElement;
         var dict = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);

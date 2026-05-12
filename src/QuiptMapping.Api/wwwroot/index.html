@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quipt Mapping — Demo</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #1a2332;
+      --border: #2d3a4d;
+      --text: #e8eef7;
+      --muted: #8fa3b8;
+      --accent: #3d8bfd;
+      --ok: #3ecf8e;
+      --warn: #f0c14b;
+      --err: #f07178;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, monospace;
+      --sans: system-ui, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+    }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 600; }
+    header p { margin: 0.35rem 0 0; color: var(--muted); font-size: 0.9rem; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.25rem;
+      margin-bottom: 1rem;
+    }
+    .card h2 { margin: 0 0 0.75rem; font-size: 1rem; font-weight: 600; }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 0.35rem; }
+    select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .dropzone {
+      border: 2px dashed var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .dropzone:hover, .dropzone.focus {
+      border-color: var(--accent);
+      background: rgba(61, 139, 253, 0.06);
+    }
+    .dropzone p { margin: 0.25rem 0; color: var(--muted); font-size: 0.9rem; }
+    .dropzone strong { color: var(--text); }
+    .file-tag {
+      display: inline-block;
+      margin-top: 0.75rem;
+      padding: 0.35rem 0.65rem;
+      background: var(--bg);
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-family: var(--mono);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; margin-top: 1rem; }
+    button {
+      padding: 0.65rem 1.25rem;
+      border-radius: 8px;
+      border: none;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .error { color: var(--err); font-size: 0.9rem; margin-top: 0.5rem; }
+    .hint { font-size: 0.8rem; color: var(--muted); margin-top: 0.5rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th, td {
+      text-align: left;
+      padding: 0.5rem 0.65rem;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 500; }
+    tr:hover td { background: rgba(255,255,255,0.02); }
+    .badge {
+      display: inline-block;
+      padding: 0.15rem 0.45rem;
+      border-radius: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+    .badge.review { background: rgba(240, 193, 75, 0.2); color: var(--warn); }
+    .badge.ok { background: rgba(62, 207, 142, 0.2); color: var(--ok); }
+    .validation {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+    }
+    .validation span.ok { color: var(--ok); }
+    .validation span.bad { color: var(--err); }
+    pre.xslt {
+      max-height: 220px;
+      overflow: auto;
+      padding: 0.75rem;
+      background: var(--bg);
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-family: var(--mono);
+      border: 1px solid var(--border);
+    }
+    a { color: var(--accent); }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Quipt → Channel mapping demo</h1>
+    <p>Drop your Quipt spec (JSON or XML). Choose Amazon / eBay catalog profile for the channel spec and sample XML. Then generate mappings below.</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>1. Channel profile (Amazon / eBay + category)</h2>
+      <label for="profile">Catalog profile</label>
+      <select id="profile"></select>
+      <p class="hint">Profiles bundle the channel spec and sample Quipt catalog XML from the repo.</p>
+    </div>
+
+    <div class="card">
+      <h2>2. Quipt spec (drag & drop or click)</h2>
+      <div class="dropzone" id="dz" tabindex="0" role="button" aria-label="Drop Quipt spec file">
+        <strong>Drop Quipt spec here</strong>
+        <p>JSON (object with id, name, attributes) or XML string</p>
+        <p class="hint">Optional — if you skip this file, the profile’s bundled Quipt spec is used.</p>
+        <div id="fileInfo" class="hidden file-tag"></div>
+      </div>
+      <input type="file" id="fileInput" accept=".json,.xml,text/json,application/json" class="hidden" />
+      <div id="parseError" class="error hidden"></div>
+    </div>
+
+    <div class="row">
+      <button type="button" id="btnGen">Generate mappings</button>
+      <button type="button" class="secondary" id="btnClear">Clear Quipt file</button>
+      <a href="/swagger" target="_blank" rel="noopener">Open Swagger</a>
+    </div>
+
+    <div id="apiError" class="error hidden" style="margin-top:1rem;"></div>
+
+    <div id="results" class="card hidden">
+      <h2>Mappings</h2>
+      <div class="validation" id="validation"></div>
+      <div class="hint" id="infer"></div>
+      <table>
+        <thead>
+          <tr>
+            <th>Quipt (source)</th>
+            <th>Channel (target)</th>
+            <th>Score</th>
+            <th>Review</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <details style="margin-top:1rem;">
+        <summary style="cursor:pointer;color:var(--muted);">Generated XSLT (preview)</summary>
+        <pre class="xslt" id="xsltPre"></pre>
+      </details>
+    </div>
+  </main>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const profileEl = $("profile");
+    const dz = $("dz");
+    const fileInput = $("fileInput");
+    const fileInfo = $("fileInfo");
+    const parseError = $("parseError");
+    const apiError = $("apiError");
+    const results = $("results");
+    const tbody = $("tbody");
+    const validationEl = $("validation");
+    const xsltPre = $("xsltPre");
+    const inferEl = $("infer");
+
+    let quiptOverride = null; // { kind: 'json', value: object } | { kind: 'xml', value: string } | null
+
+    async function loadProfiles() {
+      const res = await fetch("/api/CatalogProfiles");
+      if (!res.ok) throw new Error("Failed to load catalog profiles");
+      const list = await res.json();
+      profileEl.innerHTML = "";
+      list.forEach((p) => {
+        const opt = document.createElement("option");
+        opt.value = p.profileKey;
+        opt.textContent = p.displayName || p.profileKey;
+        profileEl.appendChild(opt);
+      });
+    }
+
+    function setParseError(msg) {
+      if (msg) {
+        parseError.textContent = msg;
+        parseError.classList.remove("hidden");
+      } else {
+        parseError.classList.add("hidden");
+        parseError.textContent = "";
+      }
+    }
+
+    function handleFile(file) {
+      setParseError(null);
+      const reader = new FileReader();
+      reader.onload = () => {
+        const text = String(reader.result || "").trim();
+        if (!text) {
+          setParseError("File is empty.");
+          return;
+        }
+        if (text.startsWith("<")) {
+          quiptOverride = { kind: "xml", value: text };
+          fileInfo.textContent = file.name + " (XML)";
+        } else {
+          try {
+            const obj = JSON.parse(text);
+            if (typeof obj !== "object" || obj === null) throw new Error("Root must be a JSON object.");
+            quiptOverride = { kind: "json", value: obj };
+            fileInfo.textContent = file.name + " (JSON)";
+          } catch (e) {
+            quiptOverride = null;
+            setParseError("Invalid JSON: " + (e && e.message ? e.message : String(e)));
+            fileInfo.classList.add("hidden");
+            return;
+          }
+        }
+        fileInfo.classList.remove("hidden");
+      };
+      reader.readAsText(file);
+    }
+
+    dz.addEventListener("click", () => fileInput.click());
+    dz.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+    });
+    ["dragenter", "dragover"].forEach((ev) =>
+      dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.add("focus"); })
+    );
+    ["dragleave", "drop"].forEach((ev) =>
+      dz.addEventListener(ev, (e) => { e.preventDefault(); dz.classList.remove("focus"); })
+    );
+    dz.addEventListener("drop", (e) => {
+      const f = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) handleFile(f);
+    });
+    fileInput.addEventListener("change", () => {
+      const f = fileInput.files && fileInput.files[0];
+      if (f) handleFile(f);
+    });
+
+    $("btnClear").addEventListener("click", () => {
+      quiptOverride = null;
+      fileInput.value = "";
+      fileInfo.classList.add("hidden");
+      setParseError(null);
+    });
+
+    async function buildRequestBody() {
+      const key = profileEl.value;
+      const res = await fetch("/api/CatalogProfiles/" + encodeURIComponent(key) + "/payload");
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || res.statusText);
+      }
+      const payload = await res.json();
+
+      if (quiptOverride) {
+        delete payload.catalogProfileKey;
+        if (quiptOverride.kind === "json") {
+          payload.quiptSpec = quiptOverride.value;
+          delete payload.quiptSpecXml;
+        } else {
+          payload.quiptSpecXml = quiptOverride.value;
+          delete payload.quiptSpec;
+        }
+      }
+      return payload;
+    }
+
+    $("btnGen").addEventListener("click", async () => {
+      apiError.classList.add("hidden");
+      results.classList.add("hidden");
+      $("btnGen").disabled = true;
+      try {
+        const body = await buildRequestBody();
+        const res = await fetch("/api/Mapping/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || data.detail || res.statusText || "Request failed");
+        }
+        render(data);
+      } catch (e) {
+        apiError.textContent = String(e && e.message ? e.message : e);
+        apiError.classList.remove("hidden");
+      } finally {
+        $("btnGen").disabled = false;
+      }
+    });
+
+    function render(data) {
+      const m = data.mappings || {};
+      const sel = m.selected || [];
+      tbody.innerHTML = "";
+      sel.forEach((row) => {
+        const tr = document.createElement("tr");
+        const review = row.needsReview
+          ? '<span class="badge review">Review</span>'
+          : '<span class="badge ok">OK</span>';
+        tr.innerHTML =
+          "<td><code>" + escapeHtml(row.sourceKey || "") + "</code></td>" +
+          "<td><code>" + escapeHtml(row.targetKey || "") + "</code></td>" +
+          "<td>" + (row.score != null ? Number(row.score).toFixed(3) : "—") + "</td>" +
+          "<td>" + review + "</td>";
+        tbody.appendChild(tr);
+      });
+      if (sel.length === 0) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = '<td colspan="4" style="color:var(--muted)">No mappings selected.</td>';
+        tbody.appendChild(tr);
+      }
+
+      const v = data.validation || {};
+      const comp = v.xsltCompiles ? '<span class="ok">XSLT compiles</span>' : '<span class="bad">XSLT compile failed</span>';
+      const tx = v.transformSucceeded ? '<span class="ok">Transform OK</span>' : '<span class="bad">Transform failed</span>';
+      validationEl.innerHTML = comp + " · " + tx;
+
+      const inf = data.inference || {};
+      if (inf.inferredChannelSpec) {
+        inferEl.textContent =
+          "Template-first inference: profile " +
+          (inf.catalogProfileKey || "") +
+          " (" +
+          (inf.confidence || "") +
+          " confidence).";
+        inferEl.classList.remove("hidden");
+      } else {
+        inferEl.textContent = "";
+        inferEl.classList.add("hidden");
+      }
+
+      const xslt = data.xslt || "";
+      xsltPre.textContent = xslt.length > 12000 ? xslt.slice(0, 12000) + "\n\n… (truncated in UI)" : xslt;
+      results.classList.remove("hidden");
+    }
+
+    function escapeHtml(s) {
+      return s
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    loadProfiles().catch((e) => {
+      apiError.textContent = "Could not load profiles: " + e.message;
+      apiError.classList.remove("hidden");
+    });
+  </script>
+</body>
+</html>

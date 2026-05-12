@@ -3,6 +3,8 @@ using QuiptMapping.Inference.Normalization;
 
 namespace QuiptMapping.Inference.Compatibility;
 
+// Applies datatype and enum-set rules on top of NormalizationPipeline canonical values.
+
 /// <summary>
 /// Schema-aware compatibility checks: DataType, Enum, Required.
 /// </summary>
@@ -20,6 +22,7 @@ public class CompatibilityChecker
     /// </summary>
     public double GetDataTypeMultiplier(AttributeDataType source, AttributeDataType target)
     {
+        // Mirror TypeCompatibility-style ladder: exact boost, string flexibility, harsh bool/number mismatch.
         if (source == target) return 1.1;
 
         if (source == AttributeDataType.String && target == AttributeDataType.String) return 1.0;
@@ -47,12 +50,13 @@ public class CompatibilityChecker
         var srcEnums = source.EnumValues ?? Array.Empty<string>();
         var tgtEnums = target.EnumValues ?? Array.Empty<string>();
 
+        // No target enum → neutral multiplier.
         if (tgtEnums.Count == 0)
             return (1.0, false); // target has no enum, no special handling
 
         if (srcEnums.Count == 0)
         {
-            // Target has enum, source doesn't - flag for review
+            // Open-ended source onto closed target set — allow but force human review.
             return (0.9, true);
         }
 
@@ -63,6 +67,7 @@ public class CompatibilityChecker
         var union = srcSet.Union(tgtSet).Count();
         var jaccard = union == 0 ? 1.0 : (double)overlap / union;
 
+        // Strong overlap boosts; partial overlap nudges; disjoint sets penalize and review.
         if (jaccard >= 0.3)
             return (1.1, false); // good overlap
         if (overlap > 0)

@@ -2,6 +2,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.XsltGen;
 
+// Contract for turning MappingResult into executable XSLT text.
+
 /// <summary>
 /// Generates XSLT 1.0 stylesheets from mapping results.
 /// </summary>

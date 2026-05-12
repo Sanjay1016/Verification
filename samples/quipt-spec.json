@@ -8,6 +8,19 @@
     { "key": "HDSIZE", "displayName": "Hard Drive Size", "dataType": "number", "required": true, "unit": "GB" },
     { "key": "CPUNUM", "displayName": "Processor", "dataType": "string", "required": true },
     { "key": "MODELNBR", "displayName": "Model Number", "dataType": "string", "required": false },
-    { "key": "GPUMODEL", "displayName": "GPU Model", "dataType": "string", "required": false }
+    { "key": "GPUMODEL", "displayName": "GPU Model", "dataType": "string", "required": false },
+    { "key": "OSNAME", "displayName": "Operating System", "dataType": "string", "required": false },
+    { "key": "USBPORTS", "displayName": "USB Ports", "dataType": "string", "required": false },
+    { "key": "WEBCAM", "displayName": "Webcam", "dataType": "string", "required": false },
+    { "key": "WIRELESS", "displayName": "Wireless", "dataType": "string", "required": false },
+    { "key": "FORMFACTOR", "displayName": "Form Factor", "dataType": "string", "required": false },
+    { "key": "MEMTYPE", "displayName": "Memory Type", "dataType": "string", "required": false },
+    { "key": "ETHSPEED", "displayName": "Ethernet Speed", "dataType": "string", "required": false },
+    { "key": "WARRANTY", "displayName": "Warranty", "dataType": "string", "required": false },
+    { "key": "BTVERSION", "displayName": "Bluetooth", "dataType": "string", "required": false },
+    { "key": "KEYBOARD", "displayName": "Keyboard", "dataType": "string", "required": false },
+    { "key": "MOUSE", "displayName": "Mouse", "dataType": "string", "required": false },
+    { "key": "PSUWATT", "displayName": "Power Supply", "dataType": "number", "required": false, "unit": "W" },
+    { "key": "ITEMCOND", "displayName": "Condition", "dataType": "string", "required": false }
   ]
 }

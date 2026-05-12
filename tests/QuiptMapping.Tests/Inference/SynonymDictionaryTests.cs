@@ -42,4 +42,19 @@ public class SynonymDictionaryTests
         Assert.Equal("foo", dict.GetCanonical("foo"));
         Assert.Single(dict.GetSynonyms("foo"));
     }
+
+    [Fact]
+    public void LoadFromJson_ParsesPerCategoryGroups()
+    {
+        var json = """
+            {"groups":[["a","b"]],"categories":{"mobile":{"groups":[["x","y","z"]]}}}
+            """;
+        var dict = SynonymDictionary.LoadFromJson(json);
+        Assert.Equal("a", dict.GetCanonical("b"));
+        Assert.Equal("x", dict.GetCanonical("y", "mobile"));
+        Assert.Equal("x", dict.GetCanonical("z", "mobile"));
+        Assert.Equal("z", dict.GetCanonical("z"));
+        Assert.True(dict.AreSynonyms("y", "z", "mobile"));
+        Assert.False(dict.AreSynonyms("y", "z"));
+    }
 }

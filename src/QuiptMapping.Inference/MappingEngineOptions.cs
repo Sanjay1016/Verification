@@ -1,5 +1,7 @@
 namespace QuiptMapping.Inference;
 
+// File paths for optional synonym/abbreviation dictionaries consumed by normalization.
+
 /// <summary>
 /// Configurable options for the mapping engine.
 /// </summary>

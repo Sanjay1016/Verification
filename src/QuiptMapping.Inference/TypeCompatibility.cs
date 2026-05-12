@@ -2,6 +2,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Inference;
 
+// Legacy static multipliers for coarse AttributeDataType compatibility (superseded in places by CompatibilityChecker).
+
 /// <summary>
 /// Checks type compatibility between source and target attributes.
 /// Boosts score if compatible, penalizes if incompatible.
@@ -13,6 +15,7 @@ public static class TypeCompatibility
     /// </summary>
     public static double GetCompatibilityMultiplier(AttributeDataType source, AttributeDataType target)
     {
+        // Exact type match gets a small boost; mismatches follow coarse penalty table.
         if (source == target) return 1.1; // boost for exact match
 
         // Compatible pairs
@@ -35,6 +38,7 @@ public static class TypeCompatibility
         if (source == AttributeDataType.Date || target == AttributeDataType.Date)
             if (source != target) return 0.6;
 
+        // Unclassified mismatch: small generic penalty.
         return 0.9; // default slight penalty
     }
 }

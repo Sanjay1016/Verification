@@ -9,7 +9,7 @@ public class WeightedScorerTests
 {
     private static WeightedScorer CreateScorer()
     {
-        var synonyms = SynonymDictionary.LoadFromJson("""{"groups":[["screen","display"],["ram","memory"]]}""");
+        var synonyms = SynonymDictionary.LoadFromJson("""{"groups":[["screen","display"],["ram","memory","ramsize"]]}""");
         var abbr = AbbreviationDictionary.Empty;
         var pipeline = new NormalizationPipeline(synonyms, abbr);
         return new WeightedScorer(pipeline);
@@ -53,5 +53,13 @@ public class WeightedScorerTests
         var scorer = CreateScorer();
         var r = scorer.Compute(null, null, "foo", null);
         Assert.Equal(0, r.FinalScore);
+    }
+
+    [Fact]
+    public void Compute_RamVsMemory_SynonymHitTrue()
+    {
+        var scorer = CreateScorer();
+        var r = scorer.Compute("RAMSIZE", null, "MEMORY", null);
+        Assert.True(r.SynonymHit);
     }
 }

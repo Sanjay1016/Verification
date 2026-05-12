@@ -1,0 +1,28 @@
+{
+  "description": "Gold mappings derived from gold_positive_pairs.v2.csv for smartphones_amazon",
+  "categoryId": "smartphones",
+  "channelId": "CELLULAR_PHONE",
+  "mappings": {
+    "batteries_included": "BATTYPE",
+    "batteries_required": "BATTYPE",
+    "battery": "BATWEIGHT",
+    "battery_installation_device_type": "BATTYPE",
+    "cellular_technology": "WIRELESSTECH",
+    "color": "GENERICCOLOR",
+    "contains_battery_or_cell": "BATTYPE",
+    "digital_storage_capacity": "STORSIZE",
+    "display": "SCRNSIZE",
+    "effective_still_resolution": "REARCAM",
+    "flash_memory": "STORSIZE",
+    "lithium_battery": "BATWEIGHT",
+    "memory_storage_capacity": "STORSIZE",
+    "model_name": "PHONEPRODLINE",
+    "model_number": "MODELNBR",
+    "number_of_lithium_ion_cells": "BATSIZE",
+    "operating_system": "TABOS",
+    "size": "RAMSIZE",
+    "telephone_type": "DUALSIM",
+    "wireless_network_technology": "CELLULARNETWORK",
+    "wireless_provider": "NETWORKPROVIDER"
+  }
+}

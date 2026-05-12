@@ -1,0 +1,27 @@
+name: ci
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Restore
+        run: dotnet restore QuiptMapping.sln
+
+      - name: Build
+        run: dotnet build QuiptMapping.sln -c Release --no-restore -m:1
+
+      - name: Test
+        run: dotnet test QuiptMapping.sln -c Release --no-build -m:1

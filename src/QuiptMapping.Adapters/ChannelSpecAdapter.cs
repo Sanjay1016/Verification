@@ -5,6 +5,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Adapters;
 
+// Parses marketplace/channel specs (eBay, Amazon-style, generic) into CategoryModel.
+
 /// <summary>
 /// Parses channel (eBay/Amazon) spec JSON/XML into canonical CategoryModel.
 /// Uses same parsing logic as QuiptSpecAdapter but handles channel-specific schemas.
@@ -20,24 +22,25 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     public CategoryModel ParseJson(string json)
     {
+        // Parse root JSON: prefer eBay itemAspects, then Amazon-like/generic attributes, else infer.
         try
         {
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
 
-            // eBay taxonomy: itemAspects, aspectValues
+            // eBay-style taxonomy: localized aspect names and optional value lists.
             if (root.TryGetProperty("itemAspects", out var aspects))
             {
                 return ParseEbayTaxonomyJson(root);
             }
 
-            // Amazon: productTypes, attributes
+            // Amazon-style or mixed JSON: productTypes and/or attributes container.
             if (root.TryGetProperty("attributes", out _) || root.TryGetProperty("productTypes", out _))
             {
                 return ParseGenericChannelJson(root);
             }
 
-            // Generic schema
+            // Plain { id, name, attributes: [...] } blob.
             if (root.TryGetProperty("attributes", out var attrsEl))
             {
                 return ParseGenericSpecJson(root);
@@ -45,6 +48,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
             return InferFromJson(root);
         }
+        // Invalid JSON: log and surface as argument exception.
         catch (JsonException ex)
         {
             _logger.LogWarning(ex, "Channel spec JSON parse failed");
@@ -54,12 +58,12 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     public CategoryModel ParseXml(string xml)
     {
+        // Load XML and map Attribute/itemAspect descendants when present.
         try
         {
             var doc = XDocument.Parse(xml);
             var root = doc.Root ?? throw new ArgumentException("Empty XML document");
 
-            // Same as Quipt for generic XML
             var attributes = root.Descendants()
                 .Where(e => e.Name.LocalName is "Attribute" or "attribute" or "itemAspect")
                 .ToList();
@@ -71,6 +75,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
             return InferFromXml(root);
         }
+        // Unexpected load errors: log and wrap (preserve explicit ArgumentException from guard).
         catch (Exception ex) when (ex is not ArgumentException)
         {
             _logger.LogWarning(ex, "Channel spec XML parse failed");
@@ -80,6 +85,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseEbayTaxonomyJson(JsonElement root)
     {
+        // Flatten itemAspects into attributes; carry enum values when aspectValues exist.
         var categoryId = root.TryGetProperty("categoryId", out var c) ? c.GetString() ?? "unknown" : "unknown";
         var attrs = new List<AttributeModel>();
 
@@ -109,6 +115,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseGenericChannelJson(JsonElement root)
     {
+        // Resolve category id/name, then read attributes from attributes or itemAspects array.
         var id = root.TryGetProperty("categoryId", out var ci) ? ci.GetString()
             : root.TryGetProperty("id", out var i) ? i.GetString()
             : "default";
@@ -123,6 +130,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
         if (attrsEl.HasValue)
         {
+            // Normalize keys from whichever field the channel used (key/name/localized name).
             foreach (var a in attrsEl.Value.EnumerateArray())
             {
                 var key = a.TryGetProperty("key", out var k) ? k.GetString()
@@ -146,6 +154,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseGenericSpecJson(JsonElement root)
     {
+        // Simple id/name + attributes array with optional metadata fields.
         var id = root.TryGetProperty("id", out var i) ? i.GetString() ?? "default" : "default";
         var name = root.TryGetProperty("name", out var n) ? n.GetString() : id;
         var attrs = new List<AttributeModel>();
@@ -172,6 +181,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel InferFromJson(JsonElement root)
     {
+        // Same heuristic as Quipt adapter: first "attributes" array wins.
         var attrs = new List<AttributeModel>();
         foreach (var prop in root.EnumerateObject())
         {
@@ -191,6 +201,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseGenericSpecXml(XElement root, List<XElement> attributes)
     {
+        // Category wrapper optional; project XML nodes into AttributeModel rows.
         var categoryEl = root.Descendants().FirstOrDefault(e => e.Name.LocalName is "Category" or "category");
         var id = categoryEl?.Attribute("id")?.Value ?? "default";
         var name = categoryEl?.Attribute("name")?.Value ?? id;
@@ -214,6 +225,7 @@ public class ChannelSpecAdapter : ISpecAdapter
 
     private static CategoryModel InferFromXml(XElement root)
     {
+        // Simpler XML heuristic: children under Attributes parents become attributes.
         var attrs = root.Descendants()
             .Where(e => e.Parent?.Name.LocalName is "Attributes" or "attributes")
             .Select(e =>
@@ -226,10 +238,12 @@ public class ChannelSpecAdapter : ISpecAdapter
         return new CategoryModel { Id = "inferred", Name = "Inferred", Attributes = attrs };
     }
 
+    // Normalize channel keys: trim and replace spaces/dashes with underscores for stable joins.
     private static string NormalizeKey(string key) => key?.Trim().Replace(" ", "_").Replace("-", "_") ?? "";
 
     private static AttributeDataType ParseDataType(string? s)
     {
+        // Loose string labels from channel specs → canonical AttributeDataType.
         return (s?.ToLowerInvariant()) switch
         {
             "number" or "numeric" or "integer" or "float" => AttributeDataType.Number,

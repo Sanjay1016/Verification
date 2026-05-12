@@ -2,6 +2,8 @@ using System.Text.RegularExpressions;
 
 namespace QuiptMapping.Inference;
 
+// Token-level normalization: compound splits, punctuation stripping, hard-coded synonym expansion.
+
 /// <summary>
 /// Normalizes attribute keys for similarity comparison.
 /// - Lowercase, tokenize, remove punctuation
@@ -58,6 +60,7 @@ public static class StringNormalizer
     /// </summary>
     public static string Normalize(string? input)
     {
+        // Empty strings normalize to empty; otherwise tokenize + map each token through synonyms.
         if (string.IsNullOrWhiteSpace(input)) return string.Empty;
 
         var tokens = Tokenize(input);
@@ -71,6 +74,7 @@ public static class StringNormalizer
     /// </summary>
     public static IReadOnlyList<string> Tokenize(string? input)
     {
+        // Compound split table runs first; then non-alphanumeric → spaces and split on delimiters.
         if (string.IsNullOrWhiteSpace(input)) return Array.Empty<string>();
 
         var preprocess = input.Trim();
@@ -89,6 +93,7 @@ public static class StringNormalizer
     /// </summary>
     public static IEnumerable<string> GetNormalizedTokens(string? input)
     {
+        // Reuse Tokenize, then apply synonym expansion per token (streaming variant of Normalize).
         var tokens = Tokenize(input);
         return tokens.Select(t => Synonyms.TryGetValue(t, out var synonym) ? synonym : t);
     }

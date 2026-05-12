@@ -6,6 +6,19 @@ namespace QuiptMapping.Tests.Inference;
 
 public class XPathResolverTests
 {
+    private static string? FindRepoRoot()
+    {
+        var dir = new DirectoryInfo(AppContext.BaseDirectory);
+        while (dir != null)
+        {
+            if (File.Exists(Path.Combine(dir.FullName, "QuiptMapping.sln")))
+                return dir.FullName;
+            dir = dir.Parent;
+        }
+
+        return null;
+    }
+
     private const string SampleXml = """
         <ArrayOfInventoryVirtualResult xmlns="http://schemas.quipt.com/api" xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
           <InventoryVirtualResult>
@@ -46,5 +59,35 @@ public class XPathResolverTests
         var result = resolver.Resolve("RAMSIZE", null);
         Assert.False(result.Success);
         Assert.Contains("RAMSIZE", result.XPath!);
+    }
+
+    [Fact]
+    public void Resolve_RealSmartphonesFile_EXACTCOLOR_SucceedsWhenRepoPresent()
+    {
+        var root = FindRepoRoot();
+        if (root == null) return;
+        var path = Path.Combine(root, "data", "raw", "QuiptData", "Smartphones.xml");
+        if (!File.Exists(path)) return;
+
+        var xml = File.ReadAllText(path);
+        var resolver = new XPathResolver(NullLogger<XPathResolver>.Instance);
+        var result = resolver.Resolve("EXACTCOLOR", xml);
+        Assert.True(result.Success);
+        Assert.Null(result.Warning);
+        Assert.Contains("EXACTCOLOR", result.XPath!, StringComparison.Ordinal);
+        Assert.Contains("string", result.XPath!, StringComparison.OrdinalIgnoreCase);
+    }
+
+    [Fact]
+    public void TryReadQuiptValueNode_ReadsPrefixedStringChild()
+    {
+        var doc = new System.Xml.XmlDocument();
+        doc.LoadXml("""
+            <Value xmlns:a="http://schemas.microsoft.com/2003/10/Serialization/Arrays">
+              <a:string>Black</a:string>
+            </Value>
+            """);
+        Assert.True(XPathResolver.TryReadQuiptValueNode(doc.DocumentElement!, out var t));
+        Assert.Equal("Black", t);
     }
 }

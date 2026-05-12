@@ -1,0 +1,198 @@
+{
+  "id": "BBY-DEMO-SMARTPHONE",
+  "name": "Best Buy — Mobile Phone (demo template for CSC234 / UAT)",
+  "attributes": [
+    {
+      "key": "Brand",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Color",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Condition",
+      "displayName": "Item condition",
+      "dataType": "number",
+      "required": true
+    },
+    {
+      "key": "Model",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Storage_Capacity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Camera_Resolution",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Cellular_Band",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Connectivity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Contract",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Features",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Lock_Status",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Model_Number",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Network",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Operating_System",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RAM",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Screen_Size",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "California_Prop_65_Warning",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Charger_Included",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Chipset_Model",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Country_of_Origin",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Device_Charging_Range",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EC_Range",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Energy_Star",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EPREL_Registration_Number",
+      "displayName": "FREE_TEXT",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "Manufacturer_Warranty",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Memory_Card_Type",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MPN",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Processor",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "SIM_Card_Slot",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Style",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Unit_Quantity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Unit_Type",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

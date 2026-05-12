@@ -1,0 +1,8 @@
+category,quipt_code,quipt_name,sample_value,type,unit
+sample-catalog,SCRNSIZE,Screen Size,0,integer,
+sample-catalog,GENERICCOLOR,Color,Black,string,
+sample-catalog,RAMSIZE,RAM Size,16,integer,
+sample-catalog,HDSIZE,Hard Drive Size,256,integer,
+sample-catalog,CPUNUM,Processor,Intel Core i5-10500T,string,
+sample-catalog,MODELNBR,Model Number,M80q,string,
+sample-catalog,GPUMODEL,GPU Model,Intel UHD Graphics 630,string,

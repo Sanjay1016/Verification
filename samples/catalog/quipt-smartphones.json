@@ -1,0 +1,450 @@
+{
+  "id": "smartphones",
+  "name": "Smartphones",
+  "attributes": [
+    {
+      "key": "AVAILPCIX1",
+      "displayName": "Available PCI Express X1 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "AVAILPCIX16",
+      "displayName": "Available PCI Express X16 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "AVAILPCIX8",
+      "displayName": "Available PCI Express X8 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "BLUETOOTHVER",
+      "displayName": "Bluetooth Compatibility",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "BLUSPD",
+      "displayName": "Blu-ray Speed (R/W/RW)",
+      "dataType": "string",
+      "required": false,
+      "unit": "W"
+    },
+    {
+      "key": "BUNDSOFT",
+      "displayName": "Bundled Software - 0 if None",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUCACHE",
+      "displayName": "Processor L3 Cache (MB)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "CPUCORE",
+      "displayName": "# of Processor Cores",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "CPUNUM",
+      "displayName": "Processor Model Number",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUSERIES",
+      "displayName": "Processor Series",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUSPEED",
+      "displayName": "Processor Speed (GHz)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GHz"
+    },
+    {
+      "key": "DESKTOPFORMFACT",
+      "displayName": "Form Factor",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DESKTOPOS",
+      "displayName": "Operating System",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DESKTOPOSEDITION",
+      "displayName": "Operating System Version",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DESKTOPPRODLINE",
+      "displayName": "Product Line (Desktop)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DVDSPD",
+      "displayName": "DVD Speed (R/W/RW)",
+      "dataType": "string",
+      "required": false,
+      "unit": "W"
+    },
+    {
+      "key": "ENERGYSTAR",
+      "displayName": "Energy Star Compliant",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EPEATLVL",
+      "displayName": "EPEAT Level",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EXACTCOLOR",
+      "displayName": "Color - Exact",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GENERICCOLOR",
+      "displayName": "Color - Generic",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "LOCKEDUNLOCKED",
+      "displayName": "Locked / Unlocked",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "REARCAM",
+      "displayName": "Rear Camera",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "WIRELESSTECH",
+      "displayName": "Wireless Technology",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DUALSIM",
+      "displayName": "Dual SIM",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPUMODEL",
+      "displayName": "Graphics Card Model Number",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPUSIZE",
+      "displayName": "Video Memory Available (MB)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "GPUTYPE",
+      "displayName": "Graphics Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "HDMI",
+      "displayName": "Total HDMI Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDPHNJACK",
+      "displayName": "Total Headphone Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDSIZE",
+      "displayName": "Hard Drive Size (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "HDSPEED",
+      "displayName": "Hard Drive Speed (RPM)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDTYPE",
+      "displayName": "Hard Drive Interface",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "HDTYPEHWARE",
+      "displayName": "Hard Drive Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "ITEMDIMS",
+      "displayName": "Item Dimensions - H x W x D (IN)",
+      "dataType": "string",
+      "required": false,
+      "unit": "W"
+    },
+    {
+      "key": "ITEMWEIGHT",
+      "displayName": "Item Weight (LBS)",
+      "dataType": "number",
+      "required": false,
+      "unit": "lb"
+    },
+    {
+      "key": "KEYBOARDCON",
+      "displayName": "Keyboard Connection Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "KEYBOARDINCL",
+      "displayName": "Keyboard Included",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "LANCOMPAT",
+      "displayName": "LAN Compatibility",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "LIQUIDCOOL",
+      "displayName": "Liquid Cooling",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MAXDISPLSUP",
+      "displayName": "Maximum Displays Supported",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "MEDIACARDREADER",
+      "displayName": "Built-in Media Card Reader",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MICPHNJACK",
+      "displayName": "Total Microphone Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "MODELNBR",
+      "displayName": "Model Number",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MOUSECON",
+      "displayName": "Mouse Connection Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MOUSEINCL",
+      "displayName": "Mouse Included",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "NUMPROCESSOR",
+      "displayName": "# of Processors",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "OPTANEMEM",
+      "displayName": "Optane Memory (GB)",
+      "dataType": "string",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "OPTDR1",
+      "displayName": "Optical Drive Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "PCLIFESTYLE",
+      "displayName": "Lifestyle",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "PLUGTYPE",
+      "displayName": "Power Adapter Plug Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "PRODGEN",
+      "displayName": "Product Generation",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RAMMAX",
+      "displayName": "Maximum Memory Supported (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "RAMSIZE",
+      "displayName": "Total RAM (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "RAMTYPE",
+      "displayName": "Memory Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RELEASEYEAR",
+      "displayName": "Release Year",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "SPECIALNOTE",
+      "displayName": "Product Special Notes - 0 if None",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "TOTAL35EXTBAY",
+      "displayName": "Total 3.5\" External Bays",
+      "dataType": "number",
+      "required": false,
+      "unit": "inches"
+    },
+    {
+      "key": "TOTAL35INTBAY",
+      "displayName": "Total 3.5\" Internal Bays",
+      "dataType": "number",
+      "required": false,
+      "unit": "inches"
+    },
+    {
+      "key": "TOTAL525EXTBAY",
+      "displayName": "Total 5.25\" External Bays",
+      "dataType": "number",
+      "required": false,
+      "unit": "inches"
+    },
+    {
+      "key": "TOTALDSLPRT",
+      "displayName": "Total DisplayPort Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALDVI",
+      "displayName": "Total DVI Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALEXPBAY",
+      "displayName": "Total Open Expansion Bays",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALHOTSWAP",
+      "displayName": "Total Hot-Swap Bays",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALPCIX1",
+      "displayName": "Total PCI Express X1 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALPCIX16",
+      "displayName": "Total PCI Express X16 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALPCIX8",
+      "displayName": "Total PCI Express X8 Slots",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBCPORTS",
+      "displayName": "Total USB-C Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBPRT",
+      "displayName": "Total USB 2.0 Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBPRTFRT",
+      "displayName": "Front USB 2.0 Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBPWR",
+      "displayName": "Total USB 3.0 Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "VGA",
+      "displayName": "Total VGA Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "WIFICOMPAT",
+      "displayName": "Wireless Network Compatibility",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

@@ -9,6 +9,19 @@
     { "key": "Processor", "displayName": "Processor", "dataType": "string", "required": true },
     { "key": "Model", "displayName": "Model", "dataType": "string", "required": false },
     { "key": "GPU", "displayName": "GPU", "dataType": "string", "required": false },
-    { "key": "Brand", "displayName": "Brand", "dataType": "string", "required": true }
+    { "key": "Brand", "displayName": "Brand", "dataType": "string", "required": true },
+    { "key": "Operating_System", "displayName": "Operating System", "dataType": "string", "required": false },
+    { "key": "USB_Ports", "displayName": "USB Ports", "dataType": "string", "required": false },
+    { "key": "Webcam", "displayName": "Webcam", "dataType": "string", "required": false },
+    { "key": "Wireless", "displayName": "Wireless", "dataType": "string", "required": false },
+    { "key": "Form_Factor", "displayName": "Form Factor", "dataType": "string", "required": false },
+    { "key": "Memory_Type", "displayName": "Memory Type", "dataType": "string", "required": false },
+    { "key": "Ethernet", "displayName": "Ethernet", "dataType": "string", "required": false },
+    { "key": "Warranty", "displayName": "Warranty", "dataType": "string", "required": false },
+    { "key": "Bluetooth", "displayName": "Bluetooth", "dataType": "string", "required": false },
+    { "key": "Keyboard", "displayName": "Keyboard", "dataType": "string", "required": false },
+    { "key": "Mouse", "displayName": "Mouse", "dataType": "string", "required": false },
+    { "key": "Power_Supply", "displayName": "Power Supply", "dataType": "string", "required": false },
+    { "key": "Condition", "displayName": "Condition", "dataType": "string", "required": false }
   ]
 }

@@ -1,5 +1,7 @@
 namespace QuiptMapping.Domain.Models;
 
+// DTO: outcome of compiling and optionally running a transform against sample XML.
+
 /// <summary>
 /// Result of XSLT validation.
 /// </summary>

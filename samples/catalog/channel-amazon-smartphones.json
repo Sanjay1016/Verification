@@ -1,0 +1,294 @@
+{
+  "id": "CELLULAR_PHONE",
+  "name": "Amazon Cellular Phone",
+  "attributes": [
+    {
+      "key": "brand",
+      "displayName": "The brand or manufacturer of the product. Populate this field if you want your brand name displayed on the Amazon.com site.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "bullet_point",
+      "displayName": "Brief descriptive text, called out via a bullet point, regarding a specific aspect of the product. These display directly under or next to your product photo, it is useful to put interesting information in these fields. Bullet points will be inserted automatically.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "country_of_origin",
+      "displayName": "A two letter code that indicates the country where the product originates from.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_name",
+      "displayName": "Provide a title for the item including brand name, model name, wireless provider, memory storage capacity, product type and color if available",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_type_keyword",
+      "displayName": "What is the item that you are selling?",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "product_description",
+      "displayName": "A text description of the product. If you see #### signs where you should see the text, clear the format of the cell. This can be done by clicking Edit in main menu, select Clear & then Formats.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "supplier_declared_dg_hz_regulation",
+      "displayName": "Provide the regulations that apply to the item if it is classified as a dangerous good, hazardous material, substance, or waste.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "batteries_included",
+      "displayName": "Indicates whether batteries are included with the item.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "batteries_required",
+      "displayName": "Indicate if batteries are required.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "battery",
+      "displayName": "Provide battery information",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "battery_installation_device_type",
+      "displayName": "Provide the item's battery installation type. Specifying whether a battery is installed in a vehicle, vessel, or not installed in any device.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "cellular_technology",
+      "displayName": "Provide the cellular network technology supported by the item, such as 5G or 4G LTE.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "color",
+      "displayName": "Provide the color of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "contains_battery_or_cell",
+      "displayName": "Provide whether the item uses cells with a single electrochemical unit or batteries with multiple connected cells within a casing.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "digital_storage_capacity",
+      "displayName": "Provide the product's digital storage capacity",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "display",
+      "displayName": "The attribute indicates the Display of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "effective_still_resolution",
+      "displayName": "Provide the effective resolution of the item’s photo sensor. It refers to a subset of the total pixels within the image area.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "flash_memory",
+      "displayName": "The attribute indicates the Flash Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "lithium_battery",
+      "displayName": "The attribute indicates the Lithium Battery of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "memory_storage_capacity",
+      "displayName": "Provide the item's memory storage capacity",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "model_name",
+      "displayName": "Specify the model name of the product as defined by the manufacturer or brand excluding item type, color, brand or size",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "model_number",
+      "displayName": "Indicate the model number of the product, as assigned by the manufacturer, here. Note that this should be distinct from Model Name and Manufacturer Part Number.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "number_of_lithium_ion_cells",
+      "displayName": "Specify the total number of Lithium-ion cells in the product where the cell isn't contained in an encased battery. For example, an AA battery is considered a cell",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "operating_system",
+      "displayName": "Indicates the operating system that a player uses",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "size",
+      "displayName": "The numeric or text version of the item's size.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "telephone_type",
+      "displayName": "Type of telephone.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "wireless_network_technology",
+      "displayName": "Provide the wireless network technology used by the cellular phone for sending and receiving signals.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "wireless_provider",
+      "displayName": "Provide the wireless carrier that the phone requires or supports for cellular service and connectivity.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "aspect_ratio",
+      "displayName": "Provide the proportions of the item's screen, the ratio of width to height, which affects how content is displayed.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "baa_taa_compliance_acknowledgement",
+      "displayName": "You acknowledge you are authorized to certify products as BAA/TAA compliant and will immediately update BAA/TAA status change to Amazon.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "baa_taa_regulation_compliance",
+      "displayName": "Select BAA compliant (refer FAR 52.225-2); BAA compliant due to exception (refer FAR 25.103); TAA compliant (refer FAR 52.225-6)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "band",
+      "displayName": "The attribute indicates Band of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "battery_contains_free_unabsorbed_liquid",
+      "displayName": "Provides certification that your battery meets transport regulations for free-flowing liquid: no unabsorbed liquid at 55°C & no leakage.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "biometric_security_feature",
+      "displayName": "Provide the biometric sensor used for authentication, such as fingerprint or facial recognition",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "california_proposition_65",
+      "displayName": "Provide the Proposition 65 warning information applicable to your product, if any. By removing or changing the information you certify that the previously provided warning information is no longer legally required",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "camera_description",
+      "displayName": "Indicates if a player has a built-in camera and the type of the camera",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "camera_flash",
+      "displayName": "Provide the type of flash included with the camera",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "capacity",
+      "displayName": "Provide the capacity of the item",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "child_parent_sku_relationship",
+      "displayName": "The attribute indicates the Child Parent Sku Relationship of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "compatible_devices",
+      "displayName": "Provide the devices that are compatible with this item. A compatible device is designed to work with the item without modification.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "compliance_media",
+      "displayName": "Provide information on the product documents you want to display on the product detail page to comply with the General Product Safety Regulation (GPSR). Alternatively, you can upload images under the PS01-PS06 variants in the Image Manager.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "computer_memory",
+      "displayName": "The attribute indicates Computer Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "condition_note",
+      "displayName": "Descriptive text explaining the actual condition of the item.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "condition_type",
+      "displayName": "Provide the actual condition type of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "configuration",
+      "displayName": "Indicate the configuration of the item",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "connectivity_technology",
+      "displayName": "How the network is connected: whether it's an Ethernet or wireless network.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "connector_type",
+      "displayName": "Provide the type of port the item uses to connect accessories, like chargers or headphones.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "control_method",
+      "displayName": "Provide the mechanism used to control the item for standard operations.",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

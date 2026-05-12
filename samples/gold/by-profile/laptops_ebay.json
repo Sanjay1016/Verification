@@ -1,0 +1,30 @@
+{
+  "description": "Gold mappings derived from gold_positive_pairs.v2.csv for laptops_ebay",
+  "categoryId": "laptop-pcs",
+  "channelId": "177",
+  "mappings": {
+    "Color": "GENERICCOLOR",
+    "Connectivity": "VGA",
+    "Features": "WIFICOMPAT",
+    "GPU": "GPUMODEL",
+    "Graphics_Processing_Type": "GPUTYPE",
+    "Hard_Drive_Capacity": "HDSIZE",
+    "Item_Height": "ITEMDIMS",
+    "Item_Length": "ITEMDIMS",
+    "Item_Width": "ITEMDIMS",
+    "Maximum_Resolution": "MAXRES",
+    "Model": "MODELNBR",
+    "Most_Suitable_For": "PCLIFESTYLE",
+    "Operating_System": "DESKTOPOSEDITION",
+    "Processor": "CPUSERIES",
+    "Processor_Speed": "CPUSPEED",
+    "RAM_Size": "RAMSIZE",
+    "Release_Year": "RELEASEYEAR",
+    "SSD_Capacity": "HDTYPEHWARE",
+    "Screen_Size": "SCRNSIZE",
+    "Series": "NOTEBOOKPRODLINE",
+    "Storage_Type": "HDTYPEHWARE",
+    "Type": "NOTEBOOKFORMFACT",
+    "Unit_Quantity": "ITEMWEIGHT"
+  }
+}

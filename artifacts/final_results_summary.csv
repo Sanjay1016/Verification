@@ -1,0 +1,5 @@
+heldout_block,train_rows,val_rows,test_rows,train_groups,val_groups,test_groups,test_queries,avg_candidates_test,baseline_roc_auc,baseline_f1,baseline_top1,baseline_top3,baseline_mrr,finetuned_roc_auc,finetuned_f1,finetuned_top1,finetuned_top3,finetuned_mrr
+desktops x Amazon,425,99,150,60,15,22,22,6.82,0.9622,0.8116,0.8636,1.0,0.9318,0.9989,0.9677,1.0,1.0,1.0
+laptops x Amazon,357,69,184,53,12,28,28,6.57,0.9869,0.9143,0.9643,1.0,0.9821,0.996,0.961,1.0,1.0,1.0
+smartphones x Amazon,658,144,133,81,17,17,17,7.82,0.9616,0.8085,0.8824,1.0,0.9314,1.0,1.0,1.0,1.0,1.0
+smartphones x eBay,639,159,105,80,18,17,17,6.18,0.2503,0.3529,0.0,0.2353,0.2604,1.0,1.0,1.0,1.0,1.0

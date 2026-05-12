@@ -2,6 +2,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Inference;
 
+// Public API for producing MappingResult from two CategoryModel specs.
+
 /// <summary>
 /// Computes attribute mapping suggestions between source (Quipt) and target (Channel) specs.
 /// </summary>

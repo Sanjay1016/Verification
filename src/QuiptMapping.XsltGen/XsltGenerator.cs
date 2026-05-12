@@ -5,6 +5,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.XsltGen;
 
+// String-builds an XSLT 1.0 stylesheet that maps selected source XPaths into channel element names.
+
 /// <summary>
 /// Generates XSLT 1.0 stylesheets that transform Quipt catalog XML into channel listing format.
 /// </summary>
@@ -57,6 +59,7 @@ public class XsltGenerator : IXsltGenerator
 
         foreach (var mapping in mappingResult.Selected.Where(m => !m.NeedsReview || m.Score >= 0.5))
         {
+            // Emit one value-of per accepted mapping; skip illegal XML names.
             var targetKey = XmlConvert.EncodeName(mapping.TargetKey);
             if (string.IsNullOrEmpty(targetKey))
             {

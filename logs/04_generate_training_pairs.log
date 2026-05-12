@@ -1,0 +1,9 @@
+2026-04-22 13:52:15,649 [ERROR] Missing required input file: data\processed\quipt_attributes.csv
+2026-04-22 13:53:37,099 [INFO] Using 222/253 positive rows with mapping_kind=attribute_mapping
+2026-04-22 13:53:37,100 [WARNING] Channel CSV missing/empty; deriving target pool from filtered positives only.
+2026-04-22 13:53:37,101 [INFO] Derived 130 target rows from positives
+2026-04-22 13:53:37,137 [INFO] Wrote 1082 rows to data\processed\training_pairs.v2.csv (positives=213, hard_negatives=429, easy_negatives=440, skipped_incomplete=0)
+2026-04-22 14:05:40,718 [INFO] Using 222/253 positive rows with mapping_kind=attribute_mapping
+2026-04-22 14:05:40,770 [INFO] Wrote 664 rows to data\processed\training_pairs.v3.csv (positives=222, hard_negatives=0, easy_negatives=442, skipped_incomplete=0)
+2026-04-22 14:06:05,518 [INFO] Using 222/253 positive rows with mapping_kind=attribute_mapping
+2026-04-22 14:06:05,594 [INFO] Wrote 1094 rows to data\processed\training_pairs.v3.csv (positives=222, hard_negatives=439, easy_negatives=433, skipped_incomplete=0)

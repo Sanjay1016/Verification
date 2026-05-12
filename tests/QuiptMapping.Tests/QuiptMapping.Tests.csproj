@@ -15,6 +15,7 @@
     <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="8.0.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="xunit" Version="2.6.2" />
+    <PackageReference Include="Xunit.SkippableFact" Version="1.4.13" />
     <PackageReference Include="xunit.runner.visualstudio" Version="2.5.4">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
       <PrivateAssets>all</PrivateAssets>
@@ -28,12 +29,15 @@
     <Content Include="..\..\samples\channel-spec.json" Link="channel-spec.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\config\synonyms.json" Link="config\synonyms.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\config\abbreviations.json" Link="config\abbreviations.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\config\ml.json" Link="config\ml.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\QuiptMapping.Api\QuiptMapping.Api.csproj" />
     <ProjectReference Include="..\..\src\QuiptMapping.Adapters\QuiptMapping.Adapters.csproj" />
     <ProjectReference Include="..\..\src\QuiptMapping.Domain\QuiptMapping.Domain.csproj" />
     <ProjectReference Include="..\..\src\QuiptMapping.Inference\QuiptMapping.Inference.csproj" />
+    <ProjectReference Include="..\..\src\QuiptMapping.Ml\QuiptMapping.Ml.csproj" />
+    <ProjectReference Include="..\..\src\QuiptMapping.Validation\QuiptMapping.Validation.csproj" />
   </ItemGroup>
 
 </Project>

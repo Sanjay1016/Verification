@@ -1,0 +1,429 @@
+{
+  "id": "laptop-pcs",
+  "name": "Laptop Computers",
+  "attributes": [
+    {
+      "key": "BATLIFE",
+      "displayName": "Battery Life (HRS)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "BATTYPE",
+      "displayName": "Rechargeable Battery Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "BLTINSPKRS",
+      "displayName": "Built-in Speakers",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "BLUETOOTHVER",
+      "displayName": "Bluetooth Compatibility",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "BUNDSOFT",
+      "displayName": "Bundled Software - 0 if None",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CAMRES",
+      "displayName": "Webcam Megapixels",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "CELLTECH",
+      "displayName": "Cellular Technology",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUCACHE",
+      "displayName": "Processor L3 Cache (MB)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "CPUCORE",
+      "displayName": "# of Processor Cores",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "CPUNUM",
+      "displayName": "Processor Model Number",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUSERIES",
+      "displayName": "Processor Series",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "CPUSPEED",
+      "displayName": "Processor Speed (GHz)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GHz"
+    },
+    {
+      "key": "DESKTOPOS",
+      "displayName": "Operating System",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DESKTOPOSEDITION",
+      "displayName": "Operating System Version",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DISPGLASS",
+      "displayName": "Display Glass",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "DSPLYTYPE",
+      "displayName": "Display Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "ENERGYSTAR",
+      "displayName": "Energy Star Compliant",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EPEATLVL",
+      "displayName": "EPEAT Level",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "EXACTCOLOR",
+      "displayName": "Color - Exact",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "FINGERRDR",
+      "displayName": "Fingerprint Reader",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GENERICCOLOR",
+      "displayName": "Color - Generic",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPUMODEL",
+      "displayName": "Graphics Card Model Number",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPURAMTYPE",
+      "displayName": "Graphics RAM Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPUSIZE",
+      "displayName": "Video Memory Available (MB)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "GPUTYPE",
+      "displayName": "Graphics Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "HDMI",
+      "displayName": "Total HDMI Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDPHNJACK",
+      "displayName": "Total Headphone Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDSIZE",
+      "displayName": "Hard Drive Size (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "HDSPEED",
+      "displayName": "Hard Drive Speed (RPM)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "HDTYPE",
+      "displayName": "Hard Drive Interface",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "HDTYPEHWARE",
+      "displayName": "Hard Drive Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "ITEMDIMS",
+      "displayName": "Item Dimensions - H x W x D (IN)",
+      "dataType": "string",
+      "required": false,
+      "unit": "W"
+    },
+    {
+      "key": "ITEMWEIGHT",
+      "displayName": "Item Weight (LBS)",
+      "dataType": "number",
+      "required": false,
+      "unit": "lb"
+    },
+    {
+      "key": "KEYBOARDLANG",
+      "displayName": "Keyboard Language",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "KEYTYPE",
+      "displayName": "Keyboard Size",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "LANPORT",
+      "displayName": "Total Ethernet Ports (RJ-45)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "LIFESTYLE",
+      "displayName": "Lifestyle",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "LITKEY",
+      "displayName": "Backlit Keyboard",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MAXRES",
+      "displayName": "Maximum Resolution - W X H (Pixels)",
+      "dataType": "string",
+      "required": false,
+      "unit": "W"
+    },
+    {
+      "key": "MIC",
+      "displayName": "Integrated Microphone",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MILSPEC",
+      "displayName": "MIL Spec",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MODELNBR",
+      "displayName": "Model Number",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "NFC",
+      "displayName": "NFC?",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "NOTEBOOKFORMFACT",
+      "displayName": "Form Factor",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "NOTEBOOKPRODLINE",
+      "displayName": "Product Line (Laptop)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "NUMWEBCAM",
+      "displayName": "# of Webcam Cameras",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "OPTANEMEM",
+      "displayName": "Optane Memory (GB)",
+      "dataType": "string",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "OPTDR1",
+      "displayName": "Optical Drive Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "PLUGTYPE",
+      "displayName": "Power Adapter Plug Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "PRODGEN",
+      "displayName": "Product Generation",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RAMMAX",
+      "displayName": "Maximum Memory Supported (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "RAMSIZE",
+      "displayName": "Total RAM (GB)",
+      "dataType": "number",
+      "required": false,
+      "unit": "GB"
+    },
+    {
+      "key": "RAMSLOT",
+      "displayName": "Total Memory Slots Available",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "RAMTYPE",
+      "displayName": "Memory Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RELEASEDATE",
+      "displayName": "Release Date (Required for Apple)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RELEASEYEAR",
+      "displayName": "Release Year",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "RFRSH",
+      "displayName": "Screen Refresh Rate (Hz)",
+      "dataType": "string",
+      "required": false,
+      "unit": "Hz"
+    },
+    {
+      "key": "SCRNSIZE",
+      "displayName": "Screen Size (IN)",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "SPECIALNOTE",
+      "displayName": "Product Special Notes - 0 if None",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "TOTALDSLPRT",
+      "displayName": "Total DisplayPort Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOTALDVI",
+      "displayName": "Total DVI Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "TOUCH",
+      "displayName": "Touch Screen",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "TOUCHBAR",
+      "displayName": "Keyboard Touch Bar",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "USBCPORTS",
+      "displayName": "Total USB-C Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBPRT",
+      "displayName": "Total USB 2.0 Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "USBPWR",
+      "displayName": "Total USB 3.0 Ports",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "VGA",
+      "displayName": "Total VGA Outputs",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "WEBCAMTYPE",
+      "displayName": "Webcam Type",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "WIFICOMPAT",
+      "displayName": "Wireless Network Compatibility",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

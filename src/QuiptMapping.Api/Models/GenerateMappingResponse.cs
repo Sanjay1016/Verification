@@ -1,5 +1,7 @@
 namespace QuiptMapping.Api.Models;
 
+// Successful mapping response DTOs mirroring domain MappingResult + validation + inference metadata.
+
 /// <summary>
 /// Response for POST /api/mapping/generate
 /// </summary>
@@ -19,6 +21,16 @@ public class GenerateMappingResponse
     /// Validation report.
     /// </summary>
     public ValidationReportDto Validation { get; set; } = new();
+
+    /// <summary>
+    /// Non-fatal warnings (category/XML consistency, fallback XPath usage, low confidence counts).
+    /// </summary>
+    public List<string> Warnings { get; set; } = new();
+
+    /// <summary>
+    /// Metadata about inferred channel spec/template usage.
+    /// </summary>
+    public InferenceMetadataDto Inference { get; set; } = new();
 }
 
 public class MappingResultDto
@@ -44,4 +56,12 @@ public class ValidationReportDto
     public bool XsltCompiles { get; set; }
     public bool TransformSucceeded { get; set; }
     public List<string> Errors { get; set; } = new();
+}
+
+public class InferenceMetadataDto
+{
+    public bool InferredChannelSpec { get; set; }
+    public string? Strategy { get; set; }
+    public string? CatalogProfileKey { get; set; }
+    public string? Confidence { get; set; }
 }

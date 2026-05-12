@@ -1,116 +1,99 @@
-# Person 3: Inference Engine
+# Person 3: Inference Engine & Scoring (Sprint 2 + Sprint 3 ML)
 
-**Role:** Semantic matching, compatibility checks, XPath resolution, and mapping.
-
----
-
-## Presentation Script (~2–3 min)
-
-> "I'm responsible for the **inference engine** – matching Quipt attributes to channel attributes with stronger semantic matching in Sprint 2.
->
-> Sprint 2 components:
->
-> 1. **NormalizationPipeline** – lowercasing, snake/camel/kebab splitting, number+unit normalization (e.g. 16 GB→16gb), abbreviation expansion, synonym canonicalization, basic plural stemming.
->
-> 2. **SynonymDictionary** – loaded from `config/synonyms.json`, bidirectional synonyms and phrase synonyms (screen size↔display size).
->
-> 3. **WeightedScorer** – token Jaccard, Levenshtein, displayName weighting, conflict penalties. Score in [0,1].
->
-> 4. **CompatibilityChecker** – DataType multiplier, enum compatibility (boost overlap, flag NeedsReview when target has enum but source doesn’t), required-target gaps.
->
-> 5. **XPathResolver** – tries multiple XPath patterns against sample XML to resolve the best one; marks NeedsReview if unresolved.
->
-> 6. **MappingEngine** – wires it all; ComputeMappings now takes optional sampleCatalogXml for XPath resolution."
+**Role:** Semantic matching, compatibility, XPath resolution, mapping—and **pluggable scoring** (heuristic / ML / hybrid).
 
 ---
 
-## Code Explanation: NormalizationPipeline
+## Presentation Script (~3–4 min)
+
+> "I'm responsible for the **inference layer** – matching Quipt attributes to channel attributes.
+>
+> **Sprint 2** built the **heuristic stack**: NormalizationPipeline, SynonymDictionary, WeightedScorer, CompatibilityChecker, XPathResolver, and **MappingEngine**.
+>
+> **Sprint 3** introduces **IMatchScorer**: the engine no longer hard-codes only the heuristic. Depending on **`config/ml.json`** we register:
+>
+> - **HeuristicMatchScorer** – same signals as before (rules only).
+> - **MlOnlyMatchScorer** – ONNX probability from **FeatureExtractor** + **MlScorer**.
+> - **HybridMatchScorer** – blends **ML probability** and **heuristic** with configurable weights (default **0.7 ML / 0.3 heuristic**, normalized).
+>
+> **FeatureExtractor** builds the **same numeric vector** for training (CSV) and at runtime (ONNX input), so train and serve stay aligned.
+>
+> **MappingEngine** still: for each target, score every source candidate, pick the best, apply **enum** + **XPath** rules. **NeedsReview** is true if score is below the **engine threshold**, or enum review, or **XPath did not verify** against sample XML—even when hybrid score is high.
+>
+> **XPathResolver** is unchanged in spirit: multiple patterns, fallback XPath, `Success` false → contributes to NeedsReview and **xpath_warning** in diagnostics."
+
+---
+
+## Code Explanation: IMatchScorer (Sprint 3)
 
 ```csharp
-// Pipeline: number collapse → tokenize (split snake/camel/kebab) → abbreviation expand → synonym canonical → stem plural
-s = NumberUnitPattern.Replace(s, m => m.Groups[1].Value + m.Groups[2].Value.ToLowerInvariant());  // "16 GB" → "16gb"
-var tokens = TokenizeWithSplitting(s);   // screen_size → ["screen","size"]
-tokens = tokens.Select(t => _abbreviations.Expand(t)).ToList();
-tokens = tokens.Select(t => _synonyms.GetCanonical(t)).ToList();
-tokens = tokens.Select(StemPlural).ToList();
+// Implemented by HeuristicMatchScorer, MlOnlyMatchScorer, HybridMatchScorer
+MatchScoreResult Score(AttributeModel source, AttributeModel target, MatchScoringContext context);
 ```
 
-- Extensible; uses SynonymDictionary and AbbreviationDictionary from config.
-- No heavy NLP – pure rules and heuristics.
+- Registered in **`MlServiceCollectionExtensions.AddQuiptMappingMl`** from **`Program.cs`** according to `ml.json` **mode** and **enabled** flag.
 
 ---
 
-## Code Explanation: WeightedScorer
+## Code Explanation: HybridMatchScorer
 
 ```csharp
-var scoreResult = _scorer.Compute(sourceKey, sourceDisplayName, targetKey, targetDisplayName);
-// Returns: TokenOverlap, DisplayOverlap, LevenshteinSimilarity, ConflictPenalty, SynonymHit, FinalScore
-
-// Weights: 0.35*keyToken + 0.50*displayToken + 0.15*levenshtein when display names exist
-// Conflict penalty (e.g. color vs storage) applied
+// Weights from config; normalized to sum to 1
+final = wM * ml_probability + wH * heuristic_final_score;
+// Diagnostics: heuristic_score, ml_probability, hybrid_score, threshold (from ml.json)
 ```
 
-- FinalScore in [0,1], deterministic.
-- Explains via ScoreResult for rationale and Diagnostics.
+- If ONNX is missing, hybrid falls back to heuristic-only behavior inside the ML component.
 
 ---
 
-## Code Explanation: CompatibilityChecker
+## Code Explanation: NormalizationPipeline & WeightedScorer
 
-```csharp
-var typeMult = _compatibility.GetDataTypeMultiplier(source.DataType, target.DataType);
-var (enumMult, needsReview) = _compatibility.GetEnumCompatibility(source, target);
-// enum: boost if both have enums with overlap; flag NeedsReview if target has enum, source doesn't
-```
+(Unchanged from Sprint 2 – used inside **HeuristicMatchScorer**.)
 
-- Required target gaps still surfaced in UnmappedRequiredTarget.
+- Pipeline: tokenize, abbreviations, synonyms, stemming.
+- **WeightedScorer**: token Jaccard, Levenshtein, display overlap, conflict penalties → [0,1].
 
 ---
 
-## Code Explanation: XPathResolver
+## Code Explanation: CompatibilityChecker & XPathResolver
 
 ```csharp
-var result = _xpathResolver.Resolve(sourceKey, sampleCatalogXml);
-// Tries patterns: Catalog/Attributes/Attribute[Code='X']/Value/string, fallbacks
-// Returns (XPath, Success, Warning)
-// MappingEngine: NeedsReview = true if !Success
-```
-
-- Sample XML used only when provided.
-- Fallback XPath used when no pattern matches.
-
----
-
-## Code Explanation: MappingEngine FindBestMatch
-
-```csharp
-var scoreResult = _scorer.Compute(sourceAttr.Key, sourceAttr.DisplayName, targetAttr.Key, ...);
-var typeMult = _compatibility.GetDataTypeMultiplier(...);
 var enumResult = _compatibility.GetEnumCompatibility(sourceAttr, targetAttr);
-var score = rawScore * typeMult * enumResult.Multiplier;
-
-var rationale = $"token_overlap={...}; levenshtein={...}; type=compatible; synonym_hit=yes";
 var xpathResult = _xpathResolver.Resolve(sourceAttr.Key, sampleCatalogXml);
-var diagnostics = new Dictionary<string, object> { ["token_overlap"] = ..., ["levenshtein"] = ..., ... };
-
-best = new MappingCandidate {
-    Score = cappedScore,
-    Rationale = rationale,
-    Diagnostics = diagnostics,
-    NeedsReview = cappedScore < threshold || enumResult.NeedsReview || !xpathResult.Success,
-    ...
-};
+// MappingEngine:
+// needsReview = cappedScore < threshold || enumResult.NeedsReview || !xpathResult.Success
 ```
+
+- **threshold** here is the **numeric argument** to `ComputeMappings` (API default **0.72** unless wired from config—see Person 5).
+- **diagnostics["threshold"]** in API responses comes from **ml.json** when hybrid/ML is active (informational for clients).
+
+---
+
+## Code Explanation: MappingEngine (current)
+
+```csharp
+var ms = _matchScorer.Score(sourceAttr, targetAttr, ctx);  // heuristic or hybrid/ml
+// ...
+var xpathResult = _xpathResolver.Resolve(sourceAttr.Key, sampleCatalogXml);
+var needsReview = cappedScore < threshold || enumResult.NeedsReview || !xpathResult.Success;
+```
+
+- **Rationale** may include `ml=…` and `hybrid=…` when the active scorer adds those diagnostics.
 
 ---
 
 ## Key Files
 
-- `src/QuiptMapping.Inference/Normalization/NormalizationPipeline.cs`
-- `src/QuiptMapping.Inference/Config/SynonymDictionary.cs`
-- `src/QuiptMapping.Inference/Config/AbbreviationDictionary.cs`
-- `src/QuiptMapping.Inference/Scoring/WeightedScorer.cs`
+- `src/QuiptMapping.Inference/IMatchScorer.cs`
+- `src/QuiptMapping.Inference/MappingEngine.cs`
+- `src/QuiptMapping.Inference/ServiceCollectionExtensions.cs` (`AddInferenceServices`)
 - `src/QuiptMapping.Inference/Compatibility/CompatibilityChecker.cs`
 - `src/QuiptMapping.Inference/XPath/XPathResolver.cs`
-- `src/QuiptMapping.Inference/MappingEngine.cs`
-- `src/QuiptMapping.Inference/ServiceCollectionExtensions.cs`
+- `src/QuiptMapping.Ml/HeuristicMatchScorer.cs`
+- `src/QuiptMapping.Ml/HybridMatchScorer.cs`
+- `src/QuiptMapping.Ml/MlOnlyMatchScorer.cs`
+- `src/QuiptMapping.Ml/MlScorer.cs`
+- `src/QuiptMapping.Ml/FeatureExtractor.cs`
+- `src/QuiptMapping.Ml/MlServiceCollectionExtensions.cs`
+- `src/QuiptMapping.Ml/MlConfig.cs`, `MlConfigLoader.cs`

@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    Microsoft.ML.OnnxRuntime ships native libs under runtimes/osx-{arch}/native/.
+    Portable builds (no RuntimeIdentifier) often omit those folders from output, which breaks dlopen on macOS.
+  -->
+  <PropertyGroup Condition="'$(RuntimeIdentifier)' == '' AND $([System.Runtime.InteropServices.RuntimeInformation]::IsOSPlatform($([System.Runtime.InteropServices.OSPlatform]::OSX)))">
+    <RuntimeIdentifier Condition="$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString()) == 'Arm64'">osx-arm64</RuntimeIdentifier>
+    <RuntimeIdentifier Condition="$([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture.ToString()) == 'X64'">osx-x64</RuntimeIdentifier>
+  </PropertyGroup>
+</Project>

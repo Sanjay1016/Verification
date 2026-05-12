@@ -1,0 +1,28 @@
+{
+  "description": "Gold mappings derived from gold_positive_pairs.v2.csv for desktops_amazon",
+  "categoryId": "desktop-pcs",
+  "channelId": "PERSONAL_COMPUTER",
+  "mappings": {
+    "cache_memory": "CPUCACHE",
+    "color": "GENERICCOLOR",
+    "connectivity_technology": "HDTYPE",
+    "cpu_model": "CPUSPEED",
+    "flash_memory": "HDSIZE",
+    "graphics_card_interface": "GPUTYPE",
+    "graphics_description": "GPUTYPE",
+    "graphics_ram": "RAMTYPE",
+    "hard_disk": "HDTYPEHWARE",
+    "item_dimensions": "ITEMDIMS",
+    "item_weight": "ITEMWEIGHT",
+    "memory_storage_capacity": "HDSIZE",
+    "model_name": "MODELNBR",
+    "model_number": "MODELNBR",
+    "operating_system": "DESKTOPOSEDITION",
+    "optical_storage": "OPTDR1",
+    "ram_memory": "RAMTYPE",
+    "specific_uses_for_product": "PCLIFESTYLE",
+    "system_ram_type": "RAMTYPE",
+    "total_usb_2_0_ports": "USBPRT",
+    "total_usb_3_0_ports": "USBPWR"
+  }
+}

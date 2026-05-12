@@ -2,6 +2,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Validation;
 
+// Abstraction over XslCompiledTransform checks used by MappingService.
+
 /// <summary>
 /// Validates XSLT: compiles and optionally runs transform against sample XML.
 /// </summary>

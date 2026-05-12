@@ -1,5 +1,7 @@
 namespace QuiptMapping.Domain.Models;
 
+// DTO: one proposed source→target attribute link with score and explainability fields.
+
 /// <summary>
 /// A suggested mapping from a source attribute to a target attribute.
 /// </summary>

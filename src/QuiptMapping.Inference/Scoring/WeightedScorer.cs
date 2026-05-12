@@ -2,6 +2,8 @@ using QuiptMapping.Inference.Normalization;
 
 namespace QuiptMapping.Inference.Scoring;
 
+// Rich textual scorer: Jaccard + Levenshtein + display weighting + concept conflict penalties.
+
 /// <summary>
 /// Computes similarity with token Jaccard, Levenshtein, optional partial matches,
 /// displayName weighting, and token conflict penalties. Score stays in [0,1].
@@ -34,25 +36,31 @@ public class WeightedScorer
     /// <param name="sourceDisplayName">Source display name (optional).</param>
     /// <param name="targetKey">Target attribute key.</param>
     /// <param name="targetDisplayName">Target display name (optional).</param>
+    /// <param name="synonymCategoryKey">Quipt category bucket for synonym lookups (<c>desktops</c>, <c>laptops</c>, <c>smartphones</c>).</param>
     /// <returns>Score components and final score in [0,1].</returns>
     public ScoreResult Compute(
         string? sourceKey,
         string? sourceDisplayName,
         string? targetKey,
-        string? targetDisplayName)
+        string? targetDisplayName,
+        string? synonymCategoryKey = null)
     {
+        // Missing both sides of a pair → zero score early.
         if (string.IsNullOrWhiteSpace(sourceKey) && string.IsNullOrWhiteSpace(sourceDisplayName)) return new ScoreResult(0, 0, 0, 0, false, 0);
         if (string.IsNullOrWhiteSpace(targetKey) && string.IsNullOrWhiteSpace(targetDisplayName)) return new ScoreResult(0, 0, 0, 0, false, 0);
 
-        var srcKeyNorm = _pipeline.Normalize(sourceKey);
-        var tgtKeyNorm = _pipeline.Normalize(targetKey);
-        var srcDispNorm = _pipeline.Normalize(sourceDisplayName);
-        var tgtDispNorm = _pipeline.Normalize(targetDisplayName);
+        // eBay / channel specs often use mechanical placeholders instead of human labels — ignore for display-weighted scoring.
+        var effectiveTgtDisp = IsMechanicalAspectDisplayName(targetDisplayName) ? null : targetDisplayName;
 
-        var srcKeyTokens = _pipeline.GetNormalizedTokens(sourceKey).ToHashSet();
-        var tgtKeyTokens = _pipeline.GetNormalizedTokens(targetKey).ToHashSet();
-        var srcDispTokens = string.IsNullOrWhiteSpace(sourceDisplayName) ? new HashSet<string>() : _pipeline.GetNormalizedTokens(sourceDisplayName).ToHashSet();
-        var tgtDispTokens = string.IsNullOrWhiteSpace(targetDisplayName) ? new HashSet<string>() : _pipeline.GetNormalizedTokens(targetDisplayName).ToHashSet();
+        var srcKeyNorm = _pipeline.Normalize(sourceKey, synonymCategoryKey);
+        var tgtKeyNorm = _pipeline.Normalize(targetKey, synonymCategoryKey);
+        var srcDispNorm = _pipeline.Normalize(sourceDisplayName, synonymCategoryKey);
+        var tgtDispNorm = _pipeline.Normalize(effectiveTgtDisp, synonymCategoryKey);
+
+        var srcKeyTokens = _pipeline.GetNormalizedTokens(sourceKey, synonymCategoryKey).ToHashSet();
+        var tgtKeyTokens = _pipeline.GetNormalizedTokens(targetKey, synonymCategoryKey).ToHashSet();
+        var srcDispTokens = string.IsNullOrWhiteSpace(sourceDisplayName) ? new HashSet<string>() : _pipeline.GetNormalizedTokens(sourceDisplayName, synonymCategoryKey).ToHashSet();
+        var tgtDispTokens = string.IsNullOrWhiteSpace(effectiveTgtDisp) ? new HashSet<string>() : _pipeline.GetNormalizedTokens(effectiveTgtDisp, synonymCategoryKey).ToHashSet();
 
         // Token Jaccard: key vs key
         var keyTokenOverlap = ComputeJaccard(srcKeyTokens, tgtKeyTokens);
@@ -69,10 +77,9 @@ public class WeightedScorer
         // Levenshtein on normalized full string (key vs key)
         var keyLevenshtein = 1.0 - NormalizedLevenshtein(srcKeyNorm, tgtKeyNorm);
 
-        // Synonym hit: did we match via synonym?
-        var synonymHit = srcKeyNorm != sourceKey?.Trim().ToLowerInvariant() || tgtKeyNorm != targetKey?.Trim().ToLowerInvariant()
-            ? allTokenOverlap > 0.5
-            : false;
+        var srcSurf = _pipeline.GetSurfaceTokensForSynonyms(sourceKey).Concat(_pipeline.GetSurfaceTokensForSynonyms(sourceDisplayName)).ToHashSet();
+        var tgtSurf = _pipeline.GetSurfaceTokensForSynonyms(targetKey).Concat(_pipeline.GetSurfaceTokensForSynonyms(effectiveTgtDisp)).ToHashSet();
+        var synonymHit = _pipeline.SynonymBridgeBetweenTokenSets(srcSurf, tgtSurf, synonymCategoryKey);
 
         // Conflict penalty: if source has "color" and target has "storage", penalize
         var conflictPenalty = ComputeConflictPenalty(srcAllTokens, tgtAllTokens);
@@ -85,6 +92,7 @@ public class WeightedScorer
         }
         else
         {
+            // Key-only mode when either side lacks usable display labels.
             raw = 0.60 * keyTokenOverlap + 0.40 * keyLevenshtein;
         }
 
@@ -97,6 +105,14 @@ public class WeightedScorer
         var score = Math.Max(0, Math.Min(1, raw - conflictPenalty));
 
         return new ScoreResult(keyTokenOverlap, dispTokenOverlap, keyLevenshtein, conflictPenalty, synonymHit, score);
+    }
+
+    private static bool IsMechanicalAspectDisplayName(string? displayName)
+    {
+        if (string.IsNullOrWhiteSpace(displayName)) return false;
+        var t = displayName.Trim();
+        return t.Equals("FREE_TEXT", StringComparison.OrdinalIgnoreCase)
+               || t.Equals("SELECTION_ONLY", StringComparison.OrdinalIgnoreCase);
     }
 
     private static double ComputeJaccard(IEnumerable<string> set1, IEnumerable<string> set2)
@@ -135,6 +151,7 @@ public class WeightedScorer
 
     private static double ComputeConflictPenalty(IReadOnlySet<string> srcTokens, IReadOnlySet<string> tgtTokens)
     {
+        // If source/target hit different semantic buckets (color vs storage, etc.), shave the score.
         var srcGroupIndices = ConflictGroups
             .Select((g, i) => (g, i))
             .Where(x => srcTokens.Any(t => x.g.Contains(t)))

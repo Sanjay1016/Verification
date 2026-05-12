@@ -1,5 +1,7 @@
 namespace QuiptMapping.Domain.Models;
 
+// DTO: one mappable attribute (key, type, optionality, allowed values) in a category spec.
+
 /// <summary>
 /// Represents an attribute in a category specification.
 /// </summary>

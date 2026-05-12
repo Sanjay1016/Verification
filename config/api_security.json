@@ -1,0 +1,5 @@
+{
+  "requireApiKey": false,
+  "headerName": "X-Api-Key",
+  "validKeys": []
+}

@@ -1,5 +1,7 @@
 namespace QuiptMapping.Inference;
 
+// Static string similarity: token Jaccard + normalized Levenshtein on synonym-expanded text.
+
 /// <summary>
 /// Computes similarity between two strings using token overlap and Levenshtein distance.
 /// </summary>
@@ -11,6 +13,7 @@ public static class SimilarityScorer
     /// </summary>
     public static double ComputeSimilarity(string? s1, string? s2)
     {
+        // Both empty → perfect; one empty → no similarity; else blend overlap + edit distance.
         if (string.IsNullOrWhiteSpace(s1) && string.IsNullOrWhiteSpace(s2)) return 1.0;
         if (string.IsNullOrWhiteSpace(s1) || string.IsNullOrWhiteSpace(s2)) return 0.0;
 
@@ -42,6 +45,7 @@ public static class SimilarityScorer
     /// </summary>
     public static int LevenshteinDistance(string s1, string s2)
     {
+        // Classic DP edit distance with standard base cases and O(mn) fill.
         if (s1.Length == 0) return s2.Length;
         if (s2.Length == 0) return s1.Length;
 

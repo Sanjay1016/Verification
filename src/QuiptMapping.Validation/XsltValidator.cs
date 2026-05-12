@@ -1,17 +1,23 @@
 using System.IO;
 using System.Text;
 using System.Xml;
+using System.Xml.Linq;
 using System.Xml.Xsl;
 using Microsoft.Extensions.Logging;
 using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Validation;
 
+// Compiles XSLT with XslCompiledTransform and optionally exercises it against sample listing XML.
+
 /// <summary>
 /// Validates XSLT using XslCompiledTransform.
 /// </summary>
 public class XsltValidator : IXsltValidator
 {
+    /// <summary>XSLT 1.0 namespace — structural check before <see cref="XslCompiledTransform.Load"/>.</summary>
+    public const string XsltNamespaceUri = "http://www.w3.org/1999/XSL/Transform";
+
     private readonly ILogger<XsltValidator> _logger;
 
     public XsltValidator(ILogger<XsltValidator> logger)
@@ -21,13 +27,32 @@ public class XsltValidator : IXsltValidator
 
     public ValidationReport Validate(string xslt, string? sampleXml = null)
     {
+        // Accumulate human-readable errors while attempting compile + optional transform.
         var errors = new List<string>();
         var xsltCompiles = false;
         var transformSucceeded = false;
 
         try
         {
-            using var xsltReader = XmlReader.Create(new StringReader(xslt));
+            var doc = XDocument.Parse(xslt, LoadOptions.PreserveWhitespace);
+            var root = doc.Root;
+            if (root == null
+                || !string.Equals(root.Name.LocalName, "stylesheet", StringComparison.Ordinal)
+                || !string.Equals(root.Name.NamespaceName, XsltNamespaceUri, StringComparison.Ordinal))
+            {
+                // Fast structural guard before asking the compiler (clear message for authors).
+                errors.Add(
+                    $"XSLT structure: root must be element 'stylesheet' in namespace '{XsltNamespaceUri}' (XSLT 1.0). " +
+                    "Full W3C XSD schema validation is not bundled; compile-time validation via XslCompiledTransform is the primary check.");
+                return new ValidationReport
+                {
+                    XsltCompiles = false,
+                    TransformSucceeded = false,
+                    Errors = errors
+                };
+            }
+
+            using var xsltReader = doc.CreateReader();
             var transform = new XslCompiledTransform();
             transform.Load(xsltReader);
             xsltCompiles = true;
@@ -37,6 +62,7 @@ public class XsltValidator : IXsltValidator
             {
                 try
                 {
+                    // Run transform into memory to catch runtime XPath/recursion issues.
                     using var inputReader = XmlReader.Create(new StringReader(sampleXml));
                     using var output = new StringWriter();
                     using var outputWriter = XmlWriter.Create(output, new XmlWriterSettings { Indent = true, OmitXmlDeclaration = true });
@@ -53,6 +79,7 @@ public class XsltValidator : IXsltValidator
             }
             else
             {
+                // No fixture XML: compilation-only success still marks transform as "succeeded".
                 transformSucceeded = true; // No sample to transform - consider success
             }
         }

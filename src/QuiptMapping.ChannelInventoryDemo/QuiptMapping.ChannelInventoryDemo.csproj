@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>QuiptMapping.ChannelInventoryDemo</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QuiptMapping.Adapters\QuiptMapping.Adapters.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Domain\QuiptMapping.Domain.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Inference\QuiptMapping.Inference.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Ml\QuiptMapping.Ml.csproj" />
+    <ProjectReference Include="..\QuiptMapping.Validation\QuiptMapping.Validation.csproj" />
+    <ProjectReference Include="..\QuiptMapping.XsltGen\QuiptMapping.XsltGen.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\..\config\synonyms.json" Link="config\synonyms.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\config\abbreviations.json" Link="config\abbreviations.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\config\ml.json" Link="config\ml.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

@@ -1,5 +1,7 @@
 namespace QuiptMapping.Domain.Models;
 
+// DTO: chosen mappings plus source/target gaps after running the mapping engine.
+
 /// <summary>
 /// Result of the attribute mapping inference.
 /// </summary>

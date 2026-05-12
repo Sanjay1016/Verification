@@ -1,0 +1,27 @@
+2026-04-22 12:51:24,258 [WARNING] Directory not found (skipping): samples\nonexistent
+2026-04-22 12:51:24,271 [INFO] Parsed 21 rows from samples\channel-spec.json
+2026-04-22 12:51:24,271 [INFO] Parsed 0 rows from samples\gold\desktop.json
+2026-04-22 12:51:24,271 [INFO] Parsed 0 rows from samples\gold-mapping.json
+2026-04-22 12:51:24,271 [INFO] Parsed 20 rows from samples\quipt-spec.json
+2026-04-22 12:51:24,271 [INFO] Parsed 0 rows from samples\request.json
+2026-04-22 12:51:24,272 [INFO] Wrote 41 rows to outputs\channel_attributes.sample.csv
+2026-04-22 13:53:00,505 [WARNING] Skipping invalid JSON file data\raw\AmazonTaxonomy\amazon-desktops-attributes.json: Invalid control character at: line 1 column 315438 (char 315437)
+2026-04-22 13:53:00,511 [WARNING] Skipping invalid JSON file data\raw\AmazonTaxonomy\amazon-laptops-attributes.json: Invalid control character at: line 1 column 375616 (char 375615)
+2026-04-22 13:53:00,516 [WARNING] Skipping invalid JSON file data\raw\AmazonTaxonomy\amazon-smartphones-attributes.json: Invalid control character at: line 1 column 447487 (char 447486)
+2026-04-22 13:53:00,518 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-desktop-attributes.json
+2026-04-22 13:53:00,518 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-desktop-conditions.json
+2026-04-22 13:53:00,519 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-laptops-attributes.json
+2026-04-22 13:53:00,519 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-laptops-conditions.json
+2026-04-22 13:53:00,522 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-smartphones-attributes.json
+2026-04-22 13:53:00,523 [INFO] Parsed 0 rows from data\raw\eBayTaxonomy\ebay-smartphones-conditions.json
+2026-04-22 13:53:00,523 [ERROR] No channel attributes parsed. Check your input taxonomy JSON structure.
+2026-04-22 14:03:26,457 [INFO] Parsed 167 rows from data\raw\AmazonTaxonomy\amazon-desktops-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,486 [INFO] Parsed 204 rows from data\raw\AmazonTaxonomy\amazon-laptops-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,539 [INFO] Parsed 173 rows from data\raw\AmazonTaxonomy\amazon-smartphones-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,544 [INFO] Parsed 31 rows from data\raw\eBayTaxonomy\ebay-desktop-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,544 [INFO] Parsed 1 rows from data\raw\eBayTaxonomy\ebay-desktop-conditions.json (fallback_rows=0)
+2026-04-22 14:03:26,547 [INFO] Parsed 30 rows from data\raw\eBayTaxonomy\ebay-laptops-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,549 [INFO] Parsed 1 rows from data\raw\eBayTaxonomy\ebay-laptops-conditions.json (fallback_rows=0)
+2026-04-22 14:03:26,556 [INFO] Parsed 31 rows from data\raw\eBayTaxonomy\ebay-smartphones-attributes.json (fallback_rows=0)
+2026-04-22 14:03:26,556 [INFO] Parsed 1 rows from data\raw\eBayTaxonomy\ebay-smartphones-conditions.json (fallback_rows=0)
+2026-04-22 14:03:26,567 [INFO] Wrote 639 rows to data\processed\channel_attributes.csv (json_files_seen=9, taxonomy_files=9, skipped_files=0, fallback_rows=0)

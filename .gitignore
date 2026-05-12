@@ -3,3 +3,9 @@ obj/
 .vs/
 *.user
 .DS_Store
+__pycache__/
+*.pyc
+artifacts/ml/dataset.csv
+artifacts/ml/model.onnx
+artifacts/minilm/model.onnx
+artifacts/minilm/model.onnx_data

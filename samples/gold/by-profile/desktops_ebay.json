@@ -1,0 +1,29 @@
+{
+  "description": "Gold mappings derived from gold_positive_pairs.v2.csv for desktops_ebay",
+  "categoryId": "desktop-pcs",
+  "channelId": "179",
+  "mappings": {
+    "Bundle_Listing": "MOUSEINCL",
+    "Color": "GENERICCOLOR",
+    "Connectivity": "VGA",
+    "Features": "RAMTYPE",
+    "Form_Factor": "DESKTOPFORMFACT",
+    "GPU": "GPUMODEL",
+    "Graphics_Processing_Type": "GPUTYPE",
+    "Hard_Drive_Capacity": "HDSIZE",
+    "Item_Height": "ITEMDIMS",
+    "Item_Length": "ITEMDIMS",
+    "Item_Width": "ITEMDIMS",
+    "Maximum_RAM_Capacity": "RAMMAX",
+    "Model": "MODELNBR",
+    "Most_Suitable_For": "PCLIFESTYLE",
+    "Operating_System": "DESKTOPOSEDITION",
+    "Processor": "CPUSERIES",
+    "Processor_Speed": "CPUSPEED",
+    "RAM_Size": "RAMSIZE",
+    "Release_Year": "RELEASEYEAR",
+    "SSD_Capacity": "HDTYPEHWARE",
+    "Series": "DESKTOPPRODLINE",
+    "Storage_Type": "HDTYPEHWARE"
+  }
+}

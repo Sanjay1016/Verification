@@ -178,4 +178,13 @@ public class MappingApiTests : IClassFixture<WebApplicationFactory<ApiAssemblyMa
         Assert.True(validation.GetProperty("xsltCompiles").GetBoolean(), "XSLT should compile");
         Assert.True(validation.GetProperty("transformSucceeded").GetBoolean(), "Transform should succeed");
     }
+
+    [Fact]
+    public async Task GetHealth_ReturnsOk()
+    {
+        var response = await _client.GetAsync("/health");
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        var json = await response.Content.ReadFromJsonAsync<JsonElement>();
+        Assert.Equal("healthy", json.GetProperty("status").GetString());
+    }
 }

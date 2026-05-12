@@ -15,7 +15,12 @@
 >
 > For unknown schemas, we infer structure from attribute arrays, which keeps the pipeline flexible.
 >
-> The adapters are unchanged in Sprint 2 – they still output the same CategoryModel with AttributeModel (Key, DisplayName, DataType, Required, EnumValues). The inference layer now uses EnumValues for compatibility checks."
+> The adapters are **unchanged in Sprint 3** – they still output the same **CategoryModel** with **AttributeModel** (Key, DisplayName, DataType, Required, EnumValues). That same shape feeds:
+>
+> - the **inference / ML** layer (matching), and  
+> - the **DatasetTool** (Sprint 3), which builds **training rows** from gold JSON + these specs.
+>
+> So one canonical model drives API, heuristics, ML features, and dataset generation."
 
 ---
 
@@ -80,6 +85,13 @@ var attributes = root.Descendants()
 
 - `LocalName` ignores namespaces.
 - Works with Quipt `xmlns`.
+
+---
+
+## Sprint 3 connection (dataset)
+
+- **DatasetBuilder** (in `QuiptMapping.Ml`) uses the same **CategoryModel** graphs as production: gold files list `(targetKey → sourceKey)` pairs; for each pair it emits positive rows and sampled negative rows into **`artifacts/ml/dataset.csv`**.
+- No change to adapter contracts—only additional **consumers** of `CategoryModel`.
 
 ---
 

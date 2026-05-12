@@ -11,9 +11,15 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.Adapters", "sr
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.Inference", "src\QuiptMapping.Inference\QuiptMapping.Inference.csproj", "{D4E5F6A7-B8C9-0123-DEF0-234567890123}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.Ml", "src\QuiptMapping.Ml\QuiptMapping.Ml.csproj", "{B1B2C3D4-E5F6-7890-ABCD-EF1111111111}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.DatasetTool", "src\QuiptMapping.DatasetTool\QuiptMapping.DatasetTool.csproj", "{C2C3D4E5-F6A7-8901-BCDE-F12222222222}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.XsltGen", "src\QuiptMapping.XsltGen\QuiptMapping.XsltGen.csproj", "{E5F6A7B8-C9D0-1234-EF01-345678901234}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.Validation", "src\QuiptMapping.Validation\QuiptMapping.Validation.csproj", "{F6A7B8C9-D0E1-2345-F012-456789012345}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.ChannelInventoryDemo", "src\QuiptMapping.ChannelInventoryDemo\QuiptMapping.ChannelInventoryDemo.csproj", "{E1F2A3B4-C5D6-7890-EFAB-CDEF12345678}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "QuiptMapping.Tests", "tests\QuiptMapping.Tests\QuiptMapping.Tests.csproj", "{A7B8C9D0-E1F2-3456-0123-567890123456}"
 EndProject
@@ -39,6 +45,14 @@ Global
 		{D4E5F6A7-B8C9-0123-DEF0-234567890123}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D4E5F6A7-B8C9-0123-DEF0-234567890123}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D4E5F6A7-B8C9-0123-DEF0-234567890123}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B1B2C3D4-E5F6-7890-ABCD-EF1111111111}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B1B2C3D4-E5F6-7890-ABCD-EF1111111111}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B1B2C3D4-E5F6-7890-ABCD-EF1111111111}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B1B2C3D4-E5F6-7890-ABCD-EF1111111111}.Release|Any CPU.Build.0 = Release|Any CPU
+		{C2C3D4E5-F6A7-8901-BCDE-F12222222222}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{C2C3D4E5-F6A7-8901-BCDE-F12222222222}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{C2C3D4E5-F6A7-8901-BCDE-F12222222222}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{C2C3D4E5-F6A7-8901-BCDE-F12222222222}.Release|Any CPU.Build.0 = Release|Any CPU
 		{E5F6A7B8-C9D0-1234-EF01-345678901234}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E5F6A7B8-C9D0-1234-EF01-345678901234}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E5F6A7B8-C9D0-1234-EF01-345678901234}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -47,6 +61,10 @@ Global
 		{F6A7B8C9-D0E1-2345-F012-456789012345}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{F6A7B8C9-D0E1-2345-F012-456789012345}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{F6A7B8C9-D0E1-2345-F012-456789012345}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E1F2A3B4-C5D6-7890-EFAB-CDEF12345678}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1F2A3B4-C5D6-7890-EFAB-CDEF12345678}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1F2A3B4-C5D6-7890-EFAB-CDEF12345678}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1F2A3B4-C5D6-7890-EFAB-CDEF12345678}.Release|Any CPU.Build.0 = Release|Any CPU
 		{A7B8C9D0-E1F2-3456-0123-567890123456}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{A7B8C9D0-E1F2-3456-0123-567890123456}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{A7B8C9D0-E1F2-3456-0123-567890123456}.Release|Any CPU.ActiveCfg = Release|Any CPU

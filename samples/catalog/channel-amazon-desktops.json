@@ -1,0 +1,294 @@
+{
+  "id": "PERSONAL_COMPUTER",
+  "name": "Amazon Personal Computer",
+  "attributes": [
+    {
+      "key": "brand",
+      "displayName": "The brand or manufacturer of the product. Populate this field if you want your brand name displayed on the Amazon.com site.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "bullet_point",
+      "displayName": "Brief descriptive text, called out via a bullet point, regarding a specific aspect of the product. These display directly under or next to your product photo, it is useful to put interesting information in these fields. Bullet points will be inserted automatically.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "country_of_origin",
+      "displayName": "A two letter code that indicates the country where the product originates from.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_name",
+      "displayName": "Provide a title for the item that may be customer facing",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_type_keyword",
+      "displayName": "What is the item that you are selling?",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "product_description",
+      "displayName": "A text description of the product. If you see #### signs where you should see the text, clear the format of the cell. This can be done by clicking Edit in main menu, select Clear & then Formats.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "supplier_declared_dg_hz_regulation",
+      "displayName": "Provide the regulations that apply to the item if it is classified as a dangerous good, hazardous material, substance, or waste.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "cache_memory",
+      "displayName": "The attribute indicates Cache Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "color",
+      "displayName": "Provide the color of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "connectivity_technology",
+      "displayName": "Provide the method the item uses to connect to other devices or networks, like wired ethernet or wireless wifi.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "cpu_model",
+      "displayName": "The attribute indicates Cpu Model of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "flash_memory",
+      "displayName": "The attribute indicates the Flash Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_card_interface",
+      "displayName": "Provide the specific interface compatible with the item. The interface is the plug that connects an item with a motherboard.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_description",
+      "displayName": "List the type of graphics card in your computer.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_ram",
+      "displayName": "The attribute indicates the Graphics Ram of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "hard_disk",
+      "displayName": "The attribute indicates Hard Disk of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "item_dimensions",
+      "displayName": "Provide the item's dimensions",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "item_weight",
+      "displayName": "The weight of the product without shipping material.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "memory_storage_capacity",
+      "displayName": "How many megbytes can the memory chip hold. Please only use Megabytes!",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "model_name",
+      "displayName": "Specify the model name of the product as defined by the manufacturer or brand excluding item type, color, brand or size",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "model_number",
+      "displayName": "Indicate the model number of the product, as assigned by the manufacturer, here. Note that this should be distinct from Model Name and Manufacturer Part Number.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "operating_system",
+      "displayName": "Indicates the operating system that a player uses",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "optical_storage",
+      "displayName": "The attribute indicates Optical Storage of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "ram_memory",
+      "displayName": "The attribute indicates Ram Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "specific_uses_for_product",
+      "displayName": "Select from the list of suggested values the conditions, or usages for which the product is specifically intended.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "system_ram_type",
+      "displayName": "Provide the type of memory chips used in the item, which temporarily stores data and instructions for the computer to run programs.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "total_usb_2_0_ports",
+      "displayName": "Provide the total number of 2.0 USB ports the product has",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "total_usb_3_0_ports",
+      "displayName": "Provide the total number of 3.0 USB ports the product has",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "aspect_ratio",
+      "displayName": "Provide the proportional relationship between the width and height of the item's display screen.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "baa_taa_compliance_acknowledgement",
+      "displayName": "You acknowledge you are authorized to certify products as BAA/TAA compliant and will immediately update BAA/TAA status change to Amazon.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "baa_taa_regulation_compliance",
+      "displayName": "Select BAA compliant (refer FAR 52.225-2); BAA compliant due to exception (refer FAR 25.103); TAA compliant (refer FAR 52.225-6)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "batteries_included",
+      "displayName": "Indicates whether batteries are included with the item.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "batteries_required",
+      "displayName": "Indicate if batteries are required.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "battery",
+      "displayName": "Provide battery information",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "battery_contains_free_unabsorbed_liquid",
+      "displayName": "Provides certification that your battery meets transport regulations for free-flowing liquid: no unabsorbed liquid at 55°C & no leakage.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "battery_installation_device_type",
+      "displayName": "Provide the item's battery installation type. Specifying whether a battery is installed in a vehicle, vessel, or not installed in any device.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "biometric_security_feature",
+      "displayName": "Provide the biometric sensor used for authentication, such as fingerprint or facial recognition",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "california_proposition_65",
+      "displayName": "Provide the Proposition 65 warning information applicable to your product, if any. By removing or changing the information you certify that the previously provided warning information is no longer legally required",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "child_parent_sku_relationship",
+      "displayName": "The attribute indicates the Child Parent Sku Relationship of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "compatible_devices",
+      "displayName": "Provide the devices that are compatible with this item. A compatible device is designed to work with the item without modification.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "compliance_media",
+      "displayName": "Provide information on the product documents you want to display on the product detail page to comply with the General Product Safety Regulation (GPSR). Alternatively, you can upload images under the PS01-PS06 variants in the Image Manager.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "computer_memory",
+      "displayName": "The attribute indicates Computer Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "condition_note",
+      "displayName": "Descriptive text explaining the actual condition of the item.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "condition_type",
+      "displayName": "Provide the actual condition type of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "configuration",
+      "displayName": "Indicate the configuration of the item",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "contains_battery_or_cell",
+      "displayName": "Provide whether the item uses cells with a single electrochemical unit or batteries with multiple connected cells within a casing.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "cooling_method",
+      "displayName": "Provide the cooling method used to regulate temperature in the computer, such as fans, liquid cooling, or passive cooling systems.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "customer_package_type",
+      "displayName": "Provide the products package type",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

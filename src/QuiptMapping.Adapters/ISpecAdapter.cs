@@ -2,6 +2,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Adapters;
 
+// Contract: parse channel or Quipt spec payloads into shared CategoryModel instances.
+
 /// <summary>
 /// Parses a spec (JSON or XML) into a canonical CategoryModel.
 /// </summary>

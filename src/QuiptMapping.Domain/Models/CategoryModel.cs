@@ -1,5 +1,7 @@
 namespace QuiptMapping.Domain.Models;
 
+// DTO: a category id/name and the list of attributes that define its listing shape.
+
 /// <summary>
 /// Represents a product category with its attributes.
 /// </summary>

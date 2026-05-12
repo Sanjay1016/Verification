@@ -1,0 +1,192 @@
+{
+  "id": "177",
+  "name": "eBay PC Laptops & Netbooks (category 177)",
+  "attributes": [
+    {
+      "key": "Brand",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Condition",
+      "displayName": "eBay item condition policy",
+      "dataType": "number",
+      "required": true
+    },
+    {
+      "key": "Processor",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Screen_Size",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "Color",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Connectivity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Features",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "GPU",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Graphics_Processing_Type",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Hard_Drive_Capacity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Item_Height",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Item_Length",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Item_Width",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Maximum_Resolution",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Model",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Most_Suitable_For",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Operating_System",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Processor_Speed",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "RAM_Size",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Release_Year",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "SSD_Capacity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Series",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Storage_Type",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Type",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Unit_Quantity",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "California_Prop_65_Warning",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Country_of_Origin",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Item_Weight",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Manufacturer_Warranty",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "MPN",
+      "displayName": "FREE_TEXT",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "Unit_Type",
+      "displayName": "SELECTION_ONLY",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

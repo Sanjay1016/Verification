@@ -1,6 +1,7 @@
 {
   "description": "Gold standard mappings for benchmark evaluation. Format: targetKey -> expected sourceKey.",
   "categoryId": "desktop-pcs",
+  "channelId": "111418",
   "mappings": {
     "Screen_Size": "SCRNSIZE",
     "Color": "GENERICCOLOR",
@@ -8,6 +9,19 @@
     "Hard_Drive_Capacity": "HDSIZE",
     "Processor": "CPUNUM",
     "Model": "MODELNBR",
-    "GPU": "GPUMODEL"
+    "GPU": "GPUMODEL",
+    "Operating_System": "OSNAME",
+    "USB_Ports": "USBPORTS",
+    "Webcam": "WEBCAM",
+    "Wireless": "WIRELESS",
+    "Form_Factor": "FORMFACTOR",
+    "Memory_Type": "MEMTYPE",
+    "Ethernet": "ETHSPEED",
+    "Warranty": "WARRANTY",
+    "Bluetooth": "BTVERSION",
+    "Keyboard": "KEYBOARD",
+    "Mouse": "MOUSE",
+    "Power_Supply": "PSUWATT",
+    "Condition": "ITEMCOND"
   }
 }

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Quipt Mapping — Lessons Learned</title>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: #0f1419;
+      color: #e8eaed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .slide {
+      width: 100%;
+      max-width: 1120px;
+      aspect-ratio: 16 / 9;
+      background: linear-gradient(145deg, #1a2332 0%, #121820 50%, #0d1117 100%);
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      padding: 2.5rem 3rem;
+      box-shadow: 0 24px 80px rgba(0,0,0,.45);
+      display: flex;
+      flex-direction: column;
+    }
+    h1 {
+      margin: 0 0 0.35rem;
+      font-size: 1.85rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f0f3f6;
+    }
+    .subtitle {
+      margin: 0 0 1.75rem;
+      font-size: 0.95rem;
+      color: #8b949e;
+      font-weight: 400;
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+    li {
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+      font-size: 1.05rem;
+      line-height: 1.45;
+      color: #c9d1d9;
+    }
+    li::before {
+      content: "";
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin-top: 0.55rem;
+      border-radius: 50%;
+      background: #58a6ff;
+    }
+    .footer {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid #30363d;
+      font-size: 0.8rem;
+      color: #6e7681;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .slide { box-shadow: none; max-width: 100%; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <article class="slide">
+    <h1>Lessons learned</h1>
+    <p class="subtitle">Quipt Mapping — catalog-to-channel attribute mapping, XSLT, ONNX ML, and hybrid scoring</p>
+    <ul>
+      <li><strong>Keep a single threshold and config source of truth</strong> — align diagnostics, review flags, and runtime behavior on one place (for example <code>config/ml.json</code>) so scores and “below threshold” messaging never disagree.</li>
+      <li><strong>Hybrid beats a single signal when domains are messy</strong> — combining heuristic rules, tabular ML probability, and optional MiniLM semantics recovered robustness; each branch fails soft (null ONNX, unavailable MiniLM) without breaking the pipeline.</li>
+      <li><strong>Real XML beats idealized samples</strong> — XPath and value extraction had to handle typed <code>Value</code> children and multiple nodes; narrow assumptions produced silent wrong paths and noisy diagnostics.</li>
+      <li><strong>Category and marketplace context matter</strong> — bucketed synonyms and template-first channel inference when specs are missing improved mapping quality and API resilience without relying on non-deterministic external LLMs in production.</li>
+      <li><strong>Automate the local loop</strong> — a unified script (<code>run.ps1</code>) for build, test, API, benchmarks, and dataset/train reduced friction; gold benchmarks made regressions visible early.</li>
+      <li><strong>Watch process locks on Windows</strong> — long-running API or demo processes holding <code>bin/</code> outputs caused copy/build failures; separate configs or stop-before-build habits fixed it.</li>
+    </ul>
+    <p class="footer">Sprint 2–4 themes · Open in browser (F11) for full-screen · Print to PDF for deck import</p>
+  </article>
+</body>
+</html>

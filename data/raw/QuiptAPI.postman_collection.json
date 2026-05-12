@@ -1,0 +1,156 @@
+{
+  "info": {
+    "_postman_id": "e721d0ca-7bd9-4748-aa21-9977cc210c88",
+    "name": "SacState",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "11547912"
+  },
+  "item": [
+    {
+      "name": "Taxonomy",
+      "item": [
+        {
+          "name": "Get Root Categories",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/categories",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Electronics > Computers and Tablets > Laptop Computers",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/categories/a6f62256-caf1-4344-a734-99e17f1f64b4",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "categories",
+                "a6f62256-caf1-4344-a734-99e17f1f64b4"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Laptop Attributes",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{API_URL}}/categories/dcd2a87d-f027-42bf-b6cd-81d1742cd00f/attributes",
+              "host": [
+                "{{API_URL}}"
+              ],
+              "path": [
+                "categories",
+                "dcd2a87d-f027-42bf-b6cd-81d1742cd00f",
+                "attributes"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "oauth1",
+    "oauth1": [
+      {
+        "key": "disableHeaderEncoding",
+        "value": false,
+        "type": "boolean"
+      },
+      {
+        "key": "addParamsToHeader",
+        "value": true,
+        "type": "boolean"
+      },
+      {
+        "key": "tokenSecret",
+        "value": "{{SECRET}}",
+        "type": "string"
+      },
+      {
+        "key": "token",
+        "value": "{{TOKEN}}",
+        "type": "string"
+      },
+      {
+        "key": "consumerKey",
+        "value": "{{CONSUMER_KEY}}",
+        "type": "string"
+      },
+      {
+        "key": "consumerSecret",
+        "value": "{{CONSUMER_SECRET}}",
+        "type": "string"
+      },
+      {
+        "key": "signatureMethod",
+        "value": "HMAC-SHA1",
+        "type": "string"
+      },
+      {
+        "key": "version",
+        "value": "1.0",
+        "type": "string"
+      },
+      {
+        "key": "addEmptyParamsToSign",
+        "value": false,
+        "type": "boolean"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "API_URL",
+      "value": "https://api.getquipt.com/v2"
+    }
+  ]
+}

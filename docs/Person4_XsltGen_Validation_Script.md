@@ -8,16 +8,18 @@
 
 > "I'm responsible for **XSLT generation and validation**.
 >
-> **XsltGenerator** builds XSLT 1.0 that:
+> **XsltGenerator** builds **XSLT 1.0** that:
 > - Wraps output in ChannelListings and ChannelListing.
 > - Matches Quipt InventoryVirtualResult items.
-> - Emits one element per mapping, with values from XPath into Catalog/Attributes/Attribute.
+> - Emits one element per **selected mapping**, with values from **SourceXPath** (or the default attribute pattern) into the Quipt catalog shape.
 >
-> We escape only &, <, >, and " for XML attributes – not single quotes, which would break XPath.
+> Sprint 3 does **not** change the XSLT generator contract: it still consumes **MappingResult** from the engine. Whether scores came from pure heuristics or **hybrid/ONNX** only affects **which** mappings win and their **NeedsReview** flags—not the XSLT structure.
 >
-> **XsltValidator** uses XslCompiledTransform to compile the XSLT and run it on sample XML, returning XsltCompiles, TransformSucceeded, and errors.
+> We escape only &, <, >, and " for XML attributes – not single quotes, which would break XPath literals.
 >
-> In Sprint 2, the Inference layer has **XPathResolver** to find the best XPath from sample XML – but XsltGenerator still uses the AttributeValueXPathPattern with SourceKey. Validation behavior is unchanged."
+> **XsltValidator** uses **XslCompiledTransform** to compile the XSLT and run it on **sampleCatalogXml**, returning XsltCompiles, TransformSucceeded, and errors.
+>
+> **Inference** provides **XPathResolver** so each mapping can carry a resolved XPath; if resolution fails, we still emit a **fallback** XPath and flag **NeedsReview**—validation can still succeed on sample XML if the transform runs."
 
 ---
 
@@ -34,15 +36,14 @@
 // Per-item template
 <xsl:template match="*[local-name()='InventoryVirtualResult']">
   <ChannelListing>
-    <RAM_Size><xsl:value-of select=".//*[local-name()='Catalog']/.../Attribute[Code='RAMSIZE']/Value/..."/></RAM_Size>
-    ...
+    <!-- One element per mapping, xsl:value-of select= SourceXPath -->
   </ChannelListing>
 </xsl:template>
 ```
 
 - `local-name()` avoids namespace issues.
 - One output element per mapping.
-- Includes mappings where NeedsReview is true but Score ≥ 0.5.
+- Includes mappings where **NeedsReview** is true but **Score ≥ 0.5** (generator filter).
 
 ---
 
@@ -78,15 +79,10 @@ return new ValidationReport { XsltCompiles, TransformSucceeded, Errors };
 
 ---
 
-## Code Explanation: AttributeValueXPathPattern
+## Sprint 3 note
 
-```csharp
-".//*[local-name()='Catalog']/*[local-name()='Attributes']/*[local-name()='Attribute'][*[local-name()='Code']='{0}']/*[local-name()='Value']/*[local-name()='string']"
-```
-
-- `{0}` is the source attribute key (e.g. RAMSIZE).
-- Targets Quipt catalog structure with namespaces.
-- XPathResolver (Inference) verifies patterns against sample XML.
+- **ONNX / hybrid** affects **mapping selection** upstream; **XsltGenerator** and **XsltValidator** are unchanged in API surface.
+- A response can show **transformSucceeded: true** while **needsReview: true** (e.g. XPath not verified on sample)—validation proves the stylesheet runs, not that production XML is guaranteed.
 
 ---
 

@@ -1,0 +1,25 @@
+{
+  "description": "Gold mappings derived from gold_positive_pairs.v2.csv for smartphones_ebay",
+  "categoryId": "smartphones",
+  "channelId": "9355",
+  "mappings": {
+    "Camera_Resolution": "REARCAM",
+    "Cellular_Band": "CELLULARNETWORK",
+    "Color": "EXACTCOLOR",
+    "Connectivity": "WIRELESSTECH",
+    "Contract": "LOCKEDUNLOCKED",
+    "Features": "SCRNSIZE",
+    "Item_Height": "ITEMDIMS",
+    "Item_Length": "ITEMDIMS",
+    "Item_Width": "ITEMDIMS",
+    "Lock_Status": "LOCKEDUNLOCKED",
+    "Model": "PHONEPRODLINE",
+    "Model_Number": "SPMFG",
+    "Network": "NETWORKPROVIDER",
+    "Operating_System": "TABOS",
+    "RAM": "RAMSIZE",
+    "SIM_Card_slot": "DUALSIM",
+    "Screen_Size": "SCRNSIZE",
+    "Storage_Capacity": "STORSIZE"
+  }
+}

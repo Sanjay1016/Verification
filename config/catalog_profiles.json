@@ -1,0 +1,109 @@
+{
+  "profiles": [
+    {
+      "profileKey": "desktops_amazon",
+      "displayName": "Desktop Computers → Amazon Personal Computer",
+      "sourceCategoryKey": "desktops",
+      "channelName": "Amazon",
+      "channelCategoryKey": "desktops",
+      "quiptSpecRelativePath": "samples/catalog/quipt-desktops.json",
+      "channelSpecRelativePath": "samples/catalog/channel-amazon-desktops.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/desktops_amazon.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Desktops.xml",
+      "quiptSpecId": "desktop-pcs",
+      "channelSpecId": "PERSONAL_COMPUTER",
+      "notes": []
+    },
+    {
+      "profileKey": "desktops_ebay",
+      "displayName": "Desktop Computers → eBay Desktop Computers (category 179)",
+      "sourceCategoryKey": "desktops",
+      "channelName": "eBay",
+      "channelCategoryKey": "desktops",
+      "quiptSpecRelativePath": "samples/catalog/quipt-desktops.json",
+      "channelSpecRelativePath": "samples/catalog/channel-ebay-desktops.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/desktops_ebay.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Desktops.xml",
+      "quiptSpecId": "desktop-pcs",
+      "channelSpecId": "179",
+      "notes": []
+    },
+    {
+      "profileKey": "laptops_amazon",
+      "displayName": "Laptop Computers → Amazon Notebook Computer",
+      "sourceCategoryKey": "laptops",
+      "channelName": "Amazon",
+      "channelCategoryKey": "laptops",
+      "quiptSpecRelativePath": "samples/catalog/quipt-laptops.json",
+      "channelSpecRelativePath": "samples/catalog/channel-amazon-laptops.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/laptops_amazon.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Laptops.xml",
+      "quiptSpecId": "laptop-pcs",
+      "channelSpecId": "NOTEBOOK_COMPUTER",
+      "notes": []
+    },
+    {
+      "profileKey": "laptops_ebay",
+      "displayName": "Laptop Computers → eBay PC Laptops & Netbooks (category 177)",
+      "sourceCategoryKey": "laptops",
+      "channelName": "eBay",
+      "channelCategoryKey": "laptops",
+      "quiptSpecRelativePath": "samples/catalog/quipt-laptops.json",
+      "channelSpecRelativePath": "samples/catalog/channel-ebay-laptops.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/laptops_ebay.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Laptops.xml",
+      "quiptSpecId": "laptop-pcs",
+      "channelSpecId": "177",
+      "notes": []
+    },
+    {
+      "profileKey": "smartphones_amazon",
+      "displayName": "Smartphones → Amazon Cellular Phone",
+      "sourceCategoryKey": "smartphones",
+      "channelName": "Amazon",
+      "channelCategoryKey": "smartphones",
+      "quiptSpecRelativePath": "samples/catalog/quipt-smartphones.json",
+      "channelSpecRelativePath": "samples/catalog/channel-amazon-smartphones.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/smartphones_amazon.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Smartphones.xml",
+      "quiptSpecId": "smartphones",
+      "channelSpecId": "CELLULAR_PHONE",
+      "notes": [
+        "Smartphone sample XML in QuiptData may share structure with other categories; inspect AltTitle/attribute codes for plausibility before trusting XPath diagnostics."
+      ]
+    },
+    {
+      "profileKey": "smartphones_bestbuy",
+      "displayName": "Smartphones → Best Buy Mobile Phone (demo template)",
+      "sourceCategoryKey": "smartphones",
+      "channelName": "Best Buy",
+      "channelCategoryKey": "smartphones",
+      "quiptSpecRelativePath": "samples/catalog/quipt-smartphones.json",
+      "channelSpecRelativePath": "samples/catalog/channel-bestbuy-smartphones.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/smartphones_bestbuy.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Smartphones.xml",
+      "quiptSpecId": "smartphones",
+      "channelSpecId": "BBY-DEMO-SMARTPHONE",
+      "notes": [
+        "Demo Best Buy channel spec for CSC234 test plan (Amazon + Best Buy). Not an official Best Buy feed."
+      ]
+    },
+    {
+      "profileKey": "smartphones_ebay",
+      "displayName": "Smartphones → eBay Cell Phones & Smartphones (category 9355)",
+      "sourceCategoryKey": "smartphones",
+      "channelName": "eBay",
+      "channelCategoryKey": "smartphones",
+      "quiptSpecRelativePath": "samples/catalog/quipt-smartphones.json",
+      "channelSpecRelativePath": "samples/catalog/channel-ebay-smartphones.json",
+      "goldMappingRelativePath": "samples/gold/by-profile/smartphones_ebay.json",
+      "sampleXmlRelativePath": "data/raw/QuiptData/Smartphones.xml",
+      "quiptSpecId": "smartphones",
+      "channelSpecId": "9355",
+      "notes": [
+        "Smartphone sample XML in QuiptData may share structure with other categories; inspect AltTitle/attribute codes for plausibility before trusting XPath diagnostics."
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

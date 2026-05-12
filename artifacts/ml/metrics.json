@@ -1,0 +1,107 @@
+{
+  "timestamp": "2026-04-09T22:02:06.851379+00:00",
+  "n_rows": 800,
+  "pos": 40,
+  "neg": 760,
+  "selected_model": "logistic_regression",
+  "model_selection": {
+    "scoring": "roc_auc",
+    "scoring_label": "ROC-AUC",
+    "env_TRAIN_MODEL_SCORING": "roc_auc",
+    "prob_threshold_for_accuracy_metric": 0.75,
+    "description": "Stratified CV on training split; highest mean score wins.",
+    "tie_break": "If mean score ties within numerical tolerance, prefer logistic_regression, then random_forest, then gradient_boosting.",
+    "candidates": [
+      {
+        "name": "logistic_regression",
+        "metric": "roc_auc",
+        "mean_score": 1.0,
+        "std_score": 0.0,
+        "folds": 5
+      },
+      {
+        "name": "random_forest",
+        "metric": "roc_auc",
+        "mean_score": 1.0,
+        "std_score": 0.0,
+        "folds": 5
+      },
+      {
+        "name": "gradient_boosting",
+        "metric": "roc_auc",
+        "mean_score": 1.0,
+        "std_score": 0.0,
+        "folds": 5
+      }
+    ]
+  },
+  "onnx_output_names": [
+    "label",
+    "probabilities"
+  ],
+  "train_metrics_threshold_075": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0
+  },
+  "test_metrics_threshold_05": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0
+  },
+  "test_metrics_threshold_075": {
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0
+  },
+  "thresholds": {
+    "evaluated": [
+      0.5,
+      0.75
+    ],
+    "confusion_matrix_threshold": 0.75
+  },
+  "confusion_matrix_test": [
+    [
+      152,
+      0
+    ],
+    [
+      0,
+      8
+    ]
+  ],
+  "classification_report_test_075": {
+    "0": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 152.0
+    },
+    "1": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 8.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 160.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 160.0
+    }
+  }
+}

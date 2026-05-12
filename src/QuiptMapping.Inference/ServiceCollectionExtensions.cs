@@ -8,6 +8,8 @@ using QuiptMapping.Inference.XPath;
 
 namespace QuiptMapping.Inference;
 
+// DI helpers: resolve config JSON paths and register inference singletons + MappingEngine.
+
 /// <summary>
 /// DI registration for Inference services.
 /// </summary>
@@ -18,6 +20,7 @@ public static class ServiceCollectionExtensions
     /// </summary>
     public static string? ResolveConfigPath(string fileName)
     {
+        // Prefer cwd/config, then app base, then repo-relative ../../config for dev layouts.
         var candidates = new[]
         {
             Path.Combine(Directory.GetCurrentDirectory(), "config", fileName),
@@ -29,6 +32,7 @@ public static class ServiceCollectionExtensions
             var full = Path.GetFullPath(p);
             if (File.Exists(full)) return full;
         }
+
         return null;
     }
 
@@ -37,6 +41,7 @@ public static class ServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddInferenceServices(this IServiceCollection services, MappingEngineOptions? options = null)
     {
+        // Load synonym/abbreviation JSON when present; fall back to empty in-memory dictionaries.
         options ??= new MappingEngineOptions();
 
         var synonymsPath = options.SynonymsConfigPath ?? ResolveConfigPath("synonyms.json");
@@ -56,6 +61,8 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<WeightedScorer>();
         services.AddSingleton<CompatibilityChecker>();
         services.AddSingleton<XPathResolver>();
+        services.AddSingleton<HeuristicMatchScorer>();
+        services.AddSingleton<IMatchScorer>(sp => sp.GetRequiredService<HeuristicMatchScorer>());
         services.AddScoped<IMappingEngine, MappingEngine>();
 
         return services;

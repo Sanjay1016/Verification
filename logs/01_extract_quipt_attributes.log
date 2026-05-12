@@ -1,0 +1,6 @@
+2026-04-22 12:51:24,259 [INFO] Parsed 7 rows from samples\sample-catalog.xml
+2026-04-22 12:51:24,260 [INFO] Wrote 7 rows to outputs\quipt_attributes.sample.csv
+2026-04-22 13:52:44,209 [INFO] Parsed 68 rows from data\raw\QuiptData\Desktops.xml
+2026-04-22 13:52:44,215 [INFO] Parsed 69 rows from data\raw\QuiptData\Laptops.xml
+2026-04-22 13:52:44,219 [INFO] Parsed 68 rows from data\raw\QuiptData\Smartphones.xml
+2026-04-22 13:52:44,222 [INFO] Wrote 205 rows to data\processed\quipt_attributes.csv from 3 XML files

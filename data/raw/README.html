@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Readme</title>
+
+<style>
+    body {
+        font-family: Segoe UI, Roboto, Arial, sans-serif;
+        background: #f6f8fa;
+        color: #222;
+        margin: 40px;
+        line-height: 1.6;
+    }
+
+    h1 {
+        border-bottom: 3px solid #444;
+        padding-bottom: 10px;
+    }
+
+    h2 {
+        margin-top: 40px;
+        padding: 8px 12px;
+        background: #e9eef5;
+        border-left: 6px solid #3b82f6;
+    }
+
+    code {
+        background: #272822;
+        color: #f8f8f2;
+        padding: 3px 6px;
+        border-radius: 4px;
+        font-size: 0.9em;
+    }
+
+    .file {
+        font-family: Consolas, monospace;
+        font-weight: 600;
+    }
+
+    .json { color: #0ea5e9; }
+    .xml { color: #16a34a; }
+    .xslt { color: #9333ea; }
+    .folder { color: #d97706; }
+
+    table {
+        border-collapse: collapse;
+        margin-top: 10px;
+        width: 100%;
+        background: white;
+    }
+
+    th, td {
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+
+    th {
+        background: #f1f5f9;
+        text-align: left;
+    }
+
+    .note {
+        background: #fff7ed;
+        border-left: 6px solid #f97316;
+        padding: 10px 15px;
+        margin: 15px 0;
+    }
+
+    .steps li {
+        margin-bottom: 6px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Readme</h1>
+
+<p>
+This document describes the primary files used to use the QuiptAPI and samples to better understand the XSLT process and data structure expectation when generating files for Amazon and eBay.<br>
+Helper/utility files are intentionally omitted.
+</p>
+
+<h2>QuiptAPI</h2>
+
+<p>
+<span class="file json">QuiptAPI.postman_collection.json</span>
+</p>
+
+<ul>
+    <li>Open with <b>Postman</b></li>
+    <li>Includes endpoint to traverse the Quipt's category tree</li>
+    <li>Includes endpoint to query category attributes</li>
+</ul>
+
+<h2>Taxonomy Lookups</h2>
+
+<p>
+Saved samples with attribute requirements.
+Useful for discovering required fields before building transforms.
+</p>
+
+<table>
+<tr>
+    <th>Folder/File</th>
+    <th>Purpose</th>
+</tr>
+<tr>
+    <td class="file folder">eBayTaxonomy/</td>
+    <td>Sample eBay attribute responses</td>
+</tr>
+<tr>
+    <td class="file folder">AmazonTaxonomy/</td>
+    <td>Sample Amazon attribute responses</td>
+</tr>
+</table>
+
+<h3>Using with Fiddler</h3>
+
+<ol>
+    <li>Open <b>Fiddler Classic/Everywhere</b></li>
+    <li>Load or drag saved sessions into Fiddler</li>
+    <li>Inspect JSON/XML responses for required attributes and enums</li>
+</ol>
+
+<div class="note">
+   The included requests cannot be reissued due to authorization requirement by retailers.
+</div>
+
+<hr>
+
+<h2>Channel/Retailer Templates</h2>
+
+<p>
+<span class="file folder">QuiptToAmazonTemplates/</span><br>
+<span class="file folder">QuiptToEbayTemplates/</span><br>
+Production XSLT transforms that convert Quipt catalog XML into the respective listing payloads.
+</p>
+
+<table>
+<tr>
+    <th>XSLT Template</th>
+    <th>Input XML</th>
+    <th>Output</th>
+</tr>
+<tr>
+    <td class="file xslt">CatalogExportTransform.Desktops.xslt</td>
+    <td class="file xml">QuiptData/Desktops.xml</td>
+    <td>Listing payload</td>
+</tr>
+<tr>
+    <td class="file xslt">CatalogExportTransform.Laptops.xslt</td>
+    <td class="file xml">QuiptData/Laptops.xml</td>
+    <td>Listing payload</td>
+</tr>
+<tr>
+    <td class="file xslt">CatalogExportTransform.Smartphones.xslt</td>
+    <td class="file xml">QuiptData/Smartphones.xml</td>
+    <td>Listing payload</td>
+</tr>
+</table>
+
+<h3>Template Builder</h3>
+
+<p>
+<span class="file xslt">CatalogExportTransform.Builder.MasterTemplate.json.xslt</span>
+</p>
+
+<ul>
+    <li>Master template for generating category-specific transforms</li>
+    <li>Combine with CatalogExportTransform.{Category}.xml document</li>
+    <li>Produces <code>CatalogExportTransform.{Category}.xslt</code></li>
+</ul>
+
+<div class="note">
+Do not manually edit generated templates — update the master template instead.
+</div>
+
+<h2>Run XSLT Using XML Notepad</h2>
+
+<p>Useful for quick local testing and debugging of transforms.</p>
+
+<ol class="steps">
+    <li>Install XML Notepad</li>
+    <li>Open input XML file (<code>File → Open</code>)</li>
+    <li>Select <code>XSL → Transform...</code></li>
+    <li>Choose matching <code>.xslt</code></li>
+    <li>Save output</li>
+</ol>
+
+<div class="note">
+Tip: Validate the XML loads cleanly before transforming. Use Text View to inspect raw output.
+</div>
+
+<h2>InventoryVirtualResult.Catalog</h2>
+<p>
+The Catalog property is the primary data source to complete a listing. In bold are the typical properties we reference to map to an external retailer. The remaining properties are accessible, but generally hard coded since they do not vary between categories. 
+</p>
+
+<table>
+<tr>
+    <th>Property</th>
+    <th>Type</th>
+    <th>Description</th>
+</tr>
+<tr><td>AdditionalImages</td><td>Asset[]</td><td></td></tr>
+<tr><td>AltTitle</td><td>string</td><td></td></tr>
+<tr><td>AltTitle2</td><td>string</td><td></td></tr>
+<tr><td><b>Attributes</b></td><td>Attribute[]</td><td>Category specific details.</td></tr>
+<tr><td><b>Brand</b></td><td>Brand</td><td>The brand.</td></tr>
+<tr><td><b>Category</b></td><td>Category</td><td>The category.</td></tr>
+<tr><td><b>CountryOfOrigin</b></td><td>Country</td><td>Location of manufacturing.</td></tr>
+<tr><td>Description</td><td>string</td><td></td></tr>
+<tr><td>Documents</td><td>Document[]</td><td></td></tr>
+<tr><td>Features</td><td>string[]</td><td></td></tr>
+<tr><td>Flags</td><td>integer</td><td></td></tr>
+<tr><td>Id</td><td>guid</td><td></td></tr>
+<tr><td>IsBundle</td><td>boolean</td><td></td></tr>
+<tr><td><b>Manufacturer</b></td><td>Brand</td><td>Some items are branded separate from manufacturer.</td></tr>
+<tr><td>Pricing</td><td>Pricing</td><td></td></tr>
+<tr><td>PrimaryImage</td><td>Asset</td><td></td></tr>
+<tr><td>SKUs</td><td>SKU[]</td><td></td></tr>
+<tr><td>SpecSheetURL</td><td>string (url)</td><td></td></tr>
+<tr><td>SwatchImages</td><td>Asset[]</td><td></td></tr>
+<tr><td>Tags</td><td>string[]</td><td></td></tr>
+<tr><td>Title</td><td>string</td><td></td></tr>
+<tr><td><b>Condition</b></td><td>Condition</td><td>The condition of the item.</td></tr>
+<tr><td>Dimensions</td><td>Dimensions</td><td></td></tr>
+<tr><td>InBox</td><td>string[]</td><td></td></tr>
+<tr><td>Packaging</td><td>Packaging</td><td></td></tr>
+<tr><td>SKUsMatrix</td><td>object/null</td><td></td></tr>
+<tr><td>Support</td><td>Support</td><td></td></tr>
+</table>
+
+</body>
+</html>

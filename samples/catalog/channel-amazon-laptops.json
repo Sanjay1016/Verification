@@ -1,0 +1,294 @@
+{
+  "id": "NOTEBOOK_COMPUTER",
+  "name": "Amazon Notebook Computer",
+  "attributes": [
+    {
+      "key": "brand",
+      "displayName": "The brand or manufacturer of the product. Populate this field if you want your brand name displayed on the Amazon.com site.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "bullet_point",
+      "displayName": "Brief descriptive text, called out via a bullet point, regarding a specific aspect of the product. These display directly under or next to your product photo, it is useful to put interesting information in these fields. Bullet points will be inserted automatically.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "country_of_origin",
+      "displayName": "A two letter code that indicates the country where the product originates from.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_name",
+      "displayName": "Provide a title for the item that may be customer facing",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "item_type_keyword",
+      "displayName": "What is the item that you are selling?",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "product_description",
+      "displayName": "A text description of the product. If you see #### signs where you should see the text, clear the format of the cell. This can be done by clicking Edit in main menu, select Clear & then Formats.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "supplier_declared_dg_hz_regulation",
+      "displayName": "Provide the regulations that apply to the item if it is classified as a dangerous good, hazardous material, substance, or waste.",
+      "dataType": "string",
+      "required": true
+    },
+    {
+      "key": "color",
+      "displayName": "Provide the color of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "connectivity_technology",
+      "displayName": "How the network is connected: whether it's an Ethernet or wireless network.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "cpu_model",
+      "displayName": "The attribute indicates Cpu Model of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "display",
+      "displayName": "The attribute indicates the Display of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "flash_memory",
+      "displayName": "The attribute indicates the Flash Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_card_interface",
+      "displayName": "Provide the specific interface compatible with the item. The interface is the plug that connects an item with a motherboard.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_description",
+      "displayName": "List the type of graphics card in your computer.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_processor_manufacturer",
+      "displayName": "Provide the company that manufactured the graphics processing unit integrated into the product.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "graphics_ram",
+      "displayName": "The attribute indicates the Graphics Ram of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "hard_disk",
+      "displayName": "The attribute indicates Hard Disk of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "item_display_weight",
+      "displayName": "Provide the item weight if the product is a solid",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "item_length_width_thickness",
+      "displayName": "The length, width and thickness of the item in ready to use condition.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "item_weight",
+      "displayName": "The weight of the product without shipping material.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "memory_storage_capacity",
+      "displayName": "How many megbytes can the memory chip hold. Please only use Megabytes!",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "model_name",
+      "displayName": "Specify the model name of the product as defined by the manufacturer or brand excluding item type, color, brand or size",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "model_number",
+      "displayName": "Indicate the model number of the product, as assigned by the manufacturer, here. Note that this should be distinct from Model Name and Manufacturer Part Number.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "model_year",
+      "displayName": "Provide the model year or year of production of the item.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "operating_system",
+      "displayName": "Indicates the operating system that a player uses",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "optical_storage",
+      "displayName": "The attribute indicates Optical Storage of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "processor_count",
+      "displayName": "Number of processors in CPU.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "ram_memory",
+      "displayName": "The attribute indicates Ram Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "specific_uses_for_product",
+      "displayName": "Select from the list of suggested values the conditions, or usages for which the product is specifically intended.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "system_ram_type",
+      "displayName": "The type(s) of memory the item comes with, such as SDRAM.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "total_usb_2_0_ports",
+      "displayName": "Provide the total number of 2.0 USB ports the product has",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "total_usb_3_0_ports",
+      "displayName": "Provide the total number of 3.0 USB ports the product has",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "audio_connector_input_output",
+      "displayName": "Provide the audio ports on the item, their quantity, and whether they are for input (like a microphone) or output (like speakers).",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "audio_features_description",
+      "displayName": "Provide the audio capabilities of the item, describing speakers, sound quality, and other audio-related features.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "audio_output_type",
+      "displayName": "Provide the type of audio output interface supported by the laptop, indicating how sound can be transmitted from the device.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "available_m2_slot_count",
+      "displayName": "Provide the number of available M.2 slots the item has. An M.2 slot is a high-speed interface used for compact SSDs.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "baa_taa_compliance_acknowledgement",
+      "displayName": "You acknowledge you are authorized to certify products as BAA/TAA compliant and will immediately update BAA/TAA status change to Amazon.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "baa_taa_regulation_compliance",
+      "displayName": "Select BAA compliant (refer FAR 52.225-2); BAA compliant due to exception (refer FAR 25.103); TAA compliant (refer FAR 52.225-6)",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "batteries_included",
+      "displayName": "Indicates whether batteries are included with the item.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "batteries_required",
+      "displayName": "Indicate if batteries are required.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "battery",
+      "displayName": "Provide battery information",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "battery_contains_free_unabsorbed_liquid",
+      "displayName": "Provides certification that your battery meets transport regulations for free-flowing liquid: no unabsorbed liquid at 55°C & no leakage.",
+      "dataType": "bool",
+      "required": false
+    },
+    {
+      "key": "battery_installation_device_type",
+      "displayName": "Provide the item's battery installation type. Specifying whether a battery is installed in a vehicle, vessel, or not installed in any device.",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "biometric_security_feature",
+      "displayName": "Provide the biometric sensor used for authentication, such as fingerprint or facial recognition",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "bluetooth_version",
+      "displayName": "Provide the version of the Bluetooth wireless communication standard the item supports.",
+      "dataType": "number",
+      "required": false
+    },
+    {
+      "key": "cache_memory",
+      "displayName": "The attribute indicates Cache Memory of the product",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "california_proposition_65",
+      "displayName": "Provide the Proposition 65 warning information applicable to your product, if any. By removing or changing the information you certify that the previously provided warning information is no longer legally required",
+      "dataType": "string",
+      "required": false
+    },
+    {
+      "key": "camera_description",
+      "displayName": "Indicates if a player has a built-in camera and the type of the camera",
+      "dataType": "string",
+      "required": false
+    }
+  ]
+}

@@ -18,5 +18,31 @@
     ["connectivity", "connections", "ports"],
     ["operating system", "os", "operating system"],
     ["battery", "batteries"]
-  ]
+  ],
+  "categories": {
+    "smartphones": {
+      "groups": [
+        ["color", "colour", "exactcolor", "genericcolor", "finish", "hue"],
+        ["network", "carrier", "networkprovider", "mobile", "operator"],
+        ["cellular", "cellularband", "cellularnetwork", "cellular band", "band", "lte", "5g", "4g", "gsm", "umts"],
+        ["camera resolution", "camera", "rearcam", "rear camera", "megapixel", "resolution", "front camera", "selfie", "rear"],
+        ["sim", "dualsim", "dual sim", "simtype", "sim card", "simcard", "sim slot", "simcardslot"],
+        ["lock", "lock status", "lockedunlocked", "locked", "unlocked", "simlock", "sim lock"],
+        ["connectivity", "connections", "wirelesstech", "wireless", "wireless technology", "bluetooth", "bluetoothver", "wifi", "wi-fi", "wificompat", "nfc", "ports"],
+        ["storage", "storsize", "capacity", "hdsize", "ssd", "hdd"]
+      ]
+    },
+    "laptops": {
+      "groups": [
+        ["screen", "display", "lcd", "panel", "scrnsize", "screensize", "diagonal"],
+        ["battery", "batteries", "battery life", "runtime"]
+      ]
+    },
+    "desktops": {
+      "groups": [
+        ["form factor", "desktopformfact", "chassis", "tower", "sff", "small form factor"],
+        ["storage", "storsize", "hdsize", "hard drive", "ssd", "hdd"]
+      ]
+    }
+  }
 }

@@ -1,0 +1,17 @@
+{
+  "description": "Gold mappings for Best Buy demo channel; unique Quipt sources per target for one-to-one engine semantics",
+  "categoryId": "smartphones",
+  "channelId": "BBY-DEMO-SMARTPHONE",
+  "mappings": {
+    "Color": "EXACTCOLOR",
+    "Model": "MODELNBR",
+    "Storage_Capacity": "HDSIZE",
+    "Camera_Resolution": "REARCAM",
+    "Connectivity": "WIRELESSTECH",
+    "RAM": "RAMSIZE",
+    "Processor": "CPUNUM",
+    "Energy_Star": "ENERGYSTAR",
+    "SIM_Card_Slot": "DUALSIM",
+    "Operating_System": "DESKTOPOS"
+  }
+}

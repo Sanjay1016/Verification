@@ -1,0 +1,17 @@
+{
+  "enabled": true,
+  "mode": "hybrid",
+  "modelPath": "artifacts/ml/model.onnx",
+  "threshold": 0.75,
+  "hybridWeightMl": 0.7,
+  "hybridWeightHeuristic": 0.3,
+  "maxCandidatesPerTarget": 5,
+  "negativeSamplingPerPositive": 20,
+  "randomSeed": 42,
+  "hardNegativeTopK": 3,
+  "minilmEnabled": true,
+  "minilmModelPath": "artifacts/minilm_opt2/model.onnx",
+  "minilmVocabPath": "artifacts/minilm_opt2/vocab.txt",
+  "minilmMaxLength": 128,
+  "minilmHybridWeight": 0.45
+}

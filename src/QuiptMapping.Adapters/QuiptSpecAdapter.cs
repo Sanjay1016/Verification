@@ -6,6 +6,8 @@ using QuiptMapping.Domain.Models;
 
 namespace QuiptMapping.Adapters;
 
+// Parses Quipt JSON/XML into CategoryModel by trying known shapes, then heuristics.
+
 /// <summary>
 /// Parses Quipt spec JSON/XML into canonical CategoryModel.
 /// Supports simple schema; infers structure from attribute lists when format is unknown.
@@ -21,26 +23,28 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     public CategoryModel ParseJson(string json)
     {
+        // Parse root JSON and route to the first matching schema (taxonomy, generic, inferred).
         try
         {
             using var doc = JsonDocument.Parse(json);
             var root = doc.RootElement;
 
-            // Try known Quipt taxonomy schema first (e.g., categoryMetadata or similar)
-            if (root.TryGetProperty("categoryId", out var catIdEl))
+            // Quipt taxonomy: categoryId + aspects/itemAspects.
+            if (root.TryGetProperty("categoryId", out _))
             {
                 return ParseQuiptTaxonomyJson(root);
             }
 
-            // Try generic schema: { "id": "...", "name": "...", "attributes": [...] }
+            // Generic spec object with a top-level attributes array.
             if (root.TryGetProperty("attributes", out var attrsEl))
             {
                 return ParseGenericSpecJson(root);
             }
 
-            // Fallback: infer attributes from itemMetadata or itemAspects
+            // Last resort: walk properties and pull attribute-like arrays.
             return InferFromJson(root);
         }
+        // Bad JSON: log and rethrow as a single argument error for callers.
         catch (JsonException ex)
         {
             _logger.LogWarning(ex, "JSON parse failed, attempting XML");
@@ -50,12 +54,13 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     public CategoryModel ParseXml(string xml)
     {
+        // Load XML and choose Quipt catalog, generic attribute list, or inferred nodes.
         try
         {
             var doc = XDocument.Parse(xml);
             var root = doc.Root ?? throw new ArgumentException("Empty XML document");
 
-            // Try Quipt catalog structure: //Catalog/Attributes/Attribute
+            // Quipt-style repeated Attribute elements under the catalog.
             var attributes = root.Descendants()
                 .Where(e => e.Name.LocalName == "Attribute")
                 .ToList();
@@ -65,7 +70,7 @@ public class QuiptSpecAdapter : ISpecAdapter
                 return ParseQuiptCatalogXml(root, attributes);
             }
 
-            // Try generic schema: <Category><Attribute>...</Attribute></Category>
+            // Case-insensitive Attribute nodes (generic channel/XML dumps).
             var genericAttrs = root.Descendants()
                 .Where(e => e.Name.LocalName == "Attribute" || e.Name.LocalName == "attribute")
                 .ToList();
@@ -75,9 +80,10 @@ public class QuiptSpecAdapter : ISpecAdapter
                 return ParseGenericSpecXml(root, genericAttrs);
             }
 
-            // Fallback: look for any element that looks like attribute list
+            // Heuristic: descendants under Attributes/AttributeList parents.
             return InferFromXml(root);
         }
+        // Malformed XML: log and wrap for consistent error surface.
         catch (XmlException ex)
         {
             _logger.LogWarning(ex, "XML parse failed");
@@ -87,12 +93,14 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseQuiptTaxonomyJson(JsonElement root)
     {
+        // Category id/name from taxonomy root; attributes from aspects or itemAspects arrays.
         var id = root.TryGetProperty("categoryId", out var c) ? c.GetString() ?? "unknown" : "unknown";
         var name = root.TryGetProperty("categoryName", out var n) ? n.GetString() : null;
         var attrs = new List<AttributeModel>();
 
         if (root.TryGetProperty("aspects", out var aspects) || root.TryGetProperty("itemAspects", out aspects))
         {
+            // Each aspect row becomes an AttributeModel (key normalization + required flag).
             foreach (var a in aspects.EnumerateArray())
             {
                 var key = a.TryGetProperty("localizedAspectName", out var ln) ? ln.GetString()
@@ -117,6 +125,7 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseGenericSpecJson(JsonElement root)
     {
+        // Explicit id/name and strongly-typed attribute rows (dataType, enumValues, unit).
         var id = root.TryGetProperty("id", out var i) ? i.GetString() ?? "default" : "default";
         var name = root.TryGetProperty("name", out var n) ? n.GetString() : id;
         var attrs = new List<AttributeModel>();
@@ -147,6 +156,7 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel InferFromJson(JsonElement root)
     {
+        // Scan top-level properties for the first array named like "attributes".
         var attrs = new List<AttributeModel>();
         foreach (var prop in root.EnumerateObject())
         {
@@ -166,6 +176,7 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseQuiptCatalogXml(XElement root, List<XElement> attributes)
     {
+        // Category metadata from Category element; attributes from Code/Name pairs.
         var categoryId = root.Descendants().FirstOrDefault(e => e.Name.LocalName == "Category")?.Element(root.Name.Namespace + "Id")?.Value ?? "default";
         var categoryName = root.Descendants().FirstOrDefault(e => e.Name.LocalName == "Category")?.Element(root.Name.Namespace + "Name")?.Value;
 
@@ -193,6 +204,7 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel ParseGenericSpecXml(XElement root, List<XElement> attributes)
     {
+        // Category id/name from category element; map each Attribute subtree to AttributeModel.
         var categoryEl = root.Descendants().FirstOrDefault(e => e.Name.LocalName == "Category" || e.Name.LocalName == "category");
         var id = categoryEl?.Attribute("id")?.Value ?? categoryEl?.Element(categoryEl.Name.Namespace + "Id")?.Value ?? "default";
         var name = categoryEl?.Attribute("name")?.Value ?? categoryEl?.Element(categoryEl.Name.Namespace + "Name")?.Value ?? id;
@@ -216,6 +228,7 @@ public class QuiptSpecAdapter : ISpecAdapter
 
     private static CategoryModel InferFromXml(XElement root)
     {
+        // Pull nodes whose parent is named like an attribute container.
         var attrs = root.Descendants()
             .Where(e => e.Parent?.Name.LocalName is "Attributes" or "attributes" or "AttributeList")
             .Select(e =>
@@ -230,10 +243,12 @@ public class QuiptSpecAdapter : ISpecAdapter
         return new CategoryModel { Id = "inferred", Name = "Inferred", Attributes = attrs };
     }
 
+    // Trim user-facing keys so mapping compares stable tokens.
     private static string NormalizeKey(string key) => key?.Trim() ?? "";
 
     private static AttributeDataType ParseDataType(string? s)
     {
+        // Map loose string labels from specs onto the canonical enum.
         return (s?.ToLowerInvariant()) switch
         {
             "number" or "numeric" or "integer" or "float" => AttributeDataType.Number,

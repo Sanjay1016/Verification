@@ -1,42 +1,42 @@
-# Person 5: API Layer, Config, Samples & Testing
+# Person 5: API Layer, Config, ML Pipeline, Samples & Testing
 
-**Role:** API endpoint, service wiring, config, samples, benchmark, and tests.
+**Role:** API endpoints, service wiring, **Sprint 3 ML config**, `run.ps1`, samples, benchmarks, and tests.
 
 ---
 
-## Presentation Script (~2–3 min)
+## Presentation Script (~3–4 min)
 
-> "I'm responsible for the **API, config, samples, and tests**.
+> "I'm responsible for the **API, configuration, samples, automation, and tests**.
 >
-> **MappingController** exposes POST /api/Mapping/generate with quiptSpec, channelSpec (or XML variants) and optional sampleCatalogXml. Response includes mappings (with rationale and diagnostics), xslt, and validation, with explicit application/json.
+> **MappingController** exposes **POST /api/Mapping/generate** with quiptSpec, channelSpec (or XML variants) and optional **sampleCatalogXml**. Response: mappings (rationale + **diagnostics**), **xslt**, **validation**.
 >
-> **MappingService** orchestrates: adapters → inference → XSLT generation → validation. It passes **sampleCatalogXml** to ComputeMappings for XPath resolution (Sprint 2).
+> **GET /api/Ml/status** (Sprint 3) reports whether **`model.onnx`** exists and basic ML health for operators.
 >
-> **Config** in /config – synonyms.json, abbreviations.json – loaded at startup via AddInferenceServices. Clients can tune mapping without code changes.
+> **Program.cs** registers **AddInferenceServices()** and **AddQuiptMappingMl(mlConfig, contentRoot)** so **IMatchScorer** is **Heuristic / ML-only / Hybrid** per **`config/ml.json`**. **MlConfigLoader** applies optional **`QUIPTMAPPING_MODE`** env override for benchmarks/CLI.
 >
-> **Samples** in /samples – quipt-spec, channel-spec, sample-catalog, request.json, and **gold-mapping.json** for benchmark.
+> **MappingService** orchestrates: adapters → **ComputeMappings** (threshold default **0.72** in method signature—see note below vs **ml.json** threshold in diagnostics) → XSLT → validation.
 >
-> **run.ps1** – build, test, api, smoke, **benchmark** (Sprint 2).
+> **Config:** `config/synonyms.json`, `config/abbreviations.json`, and **`config/ml.json`** (enabled, mode, model path, **threshold**, **hybridWeightMl** / **hybridWeightHeuristic**, dataset sampling settings).
 >
-> **Tests**: 42 total – unit tests for normalization, synonyms, WeightedScorer, XPathResolver; benchmark with printed metrics; integration tests for API, XSLT, and richer spec with rationale/diagnostics."
+> **Sprint 3 pipeline:** **DatasetTool** → **`artifacts/ml/dataset.csv`** → **Python `tools/ml/train.py`** → **`model.onnx`**, **metrics.json**, plots. **`run.ps1`** supports **dataset**, **train**, **evaluate**, **benchmark** (with **`-Mode`** heuristic_only | ml_only | hybrid), plus **build**, **test**, **api**, **smoke**.
+>
+> **Tests:** unit tests (inference, ML features, dataset), **MappingBenchmarkTests** (gold accuracy, mode-aware), **integration** (API + **optional ONNX test** when `artifacts/ml/model.onnx` exists). See **README** and **docs/Sprint3_Overview.md** for commands."
 
 ---
 
 ## Code Explanation: MappingService Pipeline
 
 ```csharp
-source = _quiptAdapter.ParseJson(json);   // or ParseXml(quiptSpecXml)
-target = _channelAdapter.ParseJson(json); // or ParseXml(channelSpecXml)
+source = _quiptAdapter.ParseJson(json);
+target = _channelAdapter.ParseJson(json);
 
-var mappings = _mappingEngine.ComputeMappings(source, target, 0.72, sampleCatalogXml);  // Sprint 2: sampleCatalogXml
+// Second parameter: score threshold for NeedsReview (default 0.72 if not passed from controller)
+var mappings = _mappingEngine.ComputeMappings(source, target, scoreThreshold, sampleCatalogXml);
 var xslt = _xsltGenerator.Generate(mappings);
 var validation = _validator.Validate(xslt, sampleCatalogXml);
-
-return (mappings, xslt, validation);
 ```
 
-- Single place that wires the full pipeline.
-- sampleCatalogXml used for XPath resolution and validation.
+- **Note:** Controller does not pass `scoreThreshold` today, so the engine uses **0.72**. **`diagnostics.threshold`** in hybrid responses reflects **`ml.json`** (e.g. **0.75**) for product context—they are not always the same number until wired intentionally.
 
 ---
 
@@ -44,77 +44,73 @@ return (mappings, xslt, validation);
 
 ```csharp
 [HttpPost("generate")]
+[Route("api/[controller]")]  // /api/Mapping/generate
 [Produces("application/json")]
-[ProducesResponseType(typeof(GenerateMappingResponse), StatusCodes.Status200OK)]
 public ActionResult<GenerateMappingResponse> Generate([FromBody] GenerateMappingRequest request)
-{
-    var (mappings, xslt, validation) = _mappingService.Generate(...);
-    return Ok(new GenerateMappingResponse { Mappings = ..., Xslt = xslt, Validation = ... });
-}
 ```
 
-- Mappings include **Diagnostics** on each selected candidate (Sprint 2).
-- `[Produces("application/json")]` ensures Swagger documents JSON.
+- **MlController**: `GET /api/Ml/status` for model path / loaded state.
 
 ---
 
 ## Code Explanation: Request/Response DTOs
 
-**Request:** (unchanged)
-```csharp
-public JsonElement? QuiptSpec { get; set; }
-public string? QuiptSpecXml { get; set; }
-public JsonElement? ChannelSpec { get; set; }
-public string? ChannelSpecXml { get; set; }
-public string? SampleCatalogXml { get; set; }
+**Request:**
+
+```text
+QuiptSpec | QuiptSpecXml, ChannelSpec | ChannelSpecXml, SampleCatalogXml (optional)
 ```
 
-**Response:** (Sprint 2 – Diagnostics)
-```csharp
-public MappingResultDto Mappings { get; set; }   // selected, unmappedSource, unmappedRequiredTarget
-public string Xslt { get; set; }
-public ValidationReportDto Validation { get; set; }
+**Response:**
 
-// MappingCandidateDto now includes:
-public IReadOnlyDictionary<string, object>? Diagnostics { get; set; }  // token_overlap, levenshtein, ...
+```text
+Mappings (selected with Diagnostics), Xslt, Validation
 ```
+
+- **Diagnostics** (Sprint 2 + 3): token_overlap, levenshtein, …; when hybrid: **ml_probability**, **heuristic_score**, **hybrid_score**, **threshold**, optional **xpath_warning**.
 
 ---
 
-## Code Explanation: run.ps1
+## Code Explanation: run.ps1 (current)
 
-```powershell
-.\run.ps1 build      # dotnet build -c Release
-.\run.ps1 test       # build + dotnet test
-.\run.ps1 api        # dotnet run (starts API)
-.\run.ps1 smoke      # build, test, start API, curl POST with samples/request.json
-.\run.ps1 benchmark  # Sprint 2: build + benchmark test with printed metrics
-```
+| Action | Purpose |
+|--------|---------|
+| `build` | Release build |
+| `test` | build + `dotnet test` |
+| `api` | build + `dotnet run` API (**Release**, `--no-build` to match build) |
+| `smoke` | build + test + background API + POST sample |
+| `benchmark` | build + benchmark tests; optional **`-Mode`** or **`$env:QUIPTMAPPING_MODE`** |
+| `dataset` | build + DatasetTool → `artifacts/ml/dataset.csv` |
+| `train` | build + dataset + Python **train.py** (model compare, ONNX, plots) |
+| `evaluate` | print **metrics.json**, check plot files under **artifacts/ml/** |
 
 ---
 
-## Code Explanation: Benchmark Output
+## Code Explanation: Benchmark (Sprint 3)
 
-```
---- Mapping Benchmark ---
-Top-1 accuracy:    100.00% (7/7)
-Required coverage: 75.00% (3/4)
-Unmapped required: [Brand]
-```
+- Loads **`MlConfigLoader`** + **`AddQuiptMappingMl`** so benchmark respects **config/ml.json** and env **QUIPTMAPPING_MODE**.
+- Prints **mode**, top-1 accuracy, required coverage, unmapped required; optional ML stats when hybrid/ml.
 
-- Uses gold-mapping.json and samples specs.
-- CI assertions: top-1 ≥ 50%, coverage ≥ 50%.
+---
+
+## Code Explanation: Integration tests
+
+- **MappingApiTests** – generate endpoint, validation, diagnostics (heuristic path).
+- **MlApiTests** – **GET /api/Ml/status**, heuristic fallback without ONNX.
+- **MappingMlOnnxIntegrationTests** – **skipped** if `artifacts/ml/model.onnx` missing; when present, asserts **ml_probability** / **hybrid** diagnostics on POST generate.
 
 ---
 
 ## Key Files
 
 - `src/QuiptMapping.Api/Controllers/MappingController.cs`
+- `src/QuiptMapping.Api/Controllers/MlController.cs`
 - `src/QuiptMapping.Api/Services/MappingService.cs`
-- `src/QuiptMapping.Api/Models/GenerateMappingRequest.cs`
-- `src/QuiptMapping.Api/Models/GenerateMappingResponse.cs`
-- `src/QuiptMapping.Api/Program.cs` (AddInferenceServices)
-- `config/synonyms.json`, `config/abbreviations.json`
-- `samples/request.json`, `samples/quipt-spec.json`, `samples/channel-spec.json`, `samples/sample-catalog.xml`, `samples/gold-mapping.json`
+- `src/QuiptMapping.Api/Program.cs`
+- `src/QuiptMapping.Api/Models/GenerateMappingRequest.cs`, `GenerateMappingResponse.cs`
+- `config/synonyms.json`, `config/abbreviations.json`, **`config/ml.json`**
+- `tools/ml/train.py`, `tools/ml/requirements.txt`
 - `run.ps1`
-- `tests/QuiptMapping.Tests/` (Inference unit, Benchmark, Integration)
+- `samples/*`, `artifacts/ml/*` (generated)
+- `tests/QuiptMapping.Tests/` (Inference, Benchmark, Integration)
+- `docs/Sprint3_Overview.md`, `docs/Demo_Talking_Points.md`

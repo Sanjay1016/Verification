@@ -8,16 +8,18 @@
 
 > "I'm responsible for the **domain models and overall architecture**.
 >
-> We use a **modular monolith**: Api, Domain, Adapters, Inference, XsltGen, Validation, and Tests. The **Domain project** holds the canonical models used by all modules.
+> We use a **modular monolith**: Api, Domain, Adapters, Inference, **Ml** (Sprint 3), XsltGen, Validation, DatasetTool, and Tests. The **Domain project** holds the canonical models used by all modules.
 >
 > Core models:
 > - **CategoryModel** – category with Id, Name, and Attributes.
 > - **AttributeModel** – Key, DisplayName, DataType, Required, EnumValues, Unit.
-> - **MappingCandidate** – SourceKey→TargetKey, Score 0–1, Rationale, SourceXPath, NeedsReview, and optional **Diagnostics** for explainability (Sprint 2).
+> - **MappingCandidate** – SourceKey→TargetKey, Score 0–1, Rationale, SourceXPath, NeedsReview, and optional **Diagnostics** for explainability.
 > - **MappingResult** – Selected, UnmappedSource, UnmappedRequiredTarget.
 > - **ValidationReport** – XsltCompiles, TransformSucceeded, Errors.
 >
-> Sprint 2 adds **Diagnostics** on MappingCandidate – a dictionary of score components like token_overlap, levenshtein, synonym_hit – so clients can see why a mapping was chosen."
+> **Sprint 2** added **Diagnostics** on MappingCandidate – score components like token_overlap, levenshtein, synonym_hit.
+>
+> **Sprint 3** extends Diagnostics when ML/hybrid is on: **ml_probability**, **heuristic_score**, **hybrid_score**, **threshold** (from `config/ml.json`), plus existing fields. The **Score** on the candidate is the final score from the active **IMatchScorer** (heuristic, ML-only, or hybrid blend)."
 
 ---
 
@@ -50,7 +52,7 @@ public string? Unit { get; init; }                // "GB", "inches"
 ```
 
 - Key is used for similarity and XPath.
-- DataType and EnumValues drive compatibility checks (Sprint 2).
+- DataType and EnumValues drive compatibility checks.
 
 ---
 
@@ -59,16 +61,28 @@ public string? Unit { get; init; }                // "GB", "inches"
 ```csharp
 public required string SourceKey { get; init; }
 public required string TargetKey { get; init; }
-public double Score { get; init; }        // 0–1, capped
-public string? Rationale { get; init; }  // "token_overlap=0.83; levenshtein=0.91; type=compatible"
+public double Score { get; init; }        // 0–1: final score from IMatchScorer (heuristic or hybrid/ml)
+public string? Rationale { get; init; }  // e.g. token_overlap; ml=…; hybrid=…
 public string? SourceXPath { get; init; }
-public bool NeedsReview { get; init; }   // true if score < threshold or enum mismatch
-public IReadOnlyDictionary<string, object>? Diagnostics { get; init; }  // Sprint 2
+public bool NeedsReview { get; init; }   // score vs engine threshold, enum, or XPath not verified
+public IReadOnlyDictionary<string, object>? Diagnostics { get; init; }
 ```
 
-- One suggested mapping per target attribute.
-- **Rationale** – structured breakdown for explainability.
-- **Diagnostics** – optional score components (token_overlap, levenshtein, synonym_hit, xpath_warning).
+- One best mapping per target attribute (from MappingEngine).
+- **NeedsReview** is true if: final score below the threshold passed into the engine, **or** enum compatibility flags review, **or** XPath could not be verified against sample XML (`xpath_warning` may appear).
+- **Diagnostics** – Sprint 2: token_overlap, levenshtein, etc. Sprint 3 (hybrid): add **ml_probability**, **heuristic_score**, **hybrid_score**, **threshold**; optional **xpath_warning**.
+
+---
+
+## Architecture (Sprint 3)
+
+```
+Adapters → Inference (IMatchScorer) ← QuiptMapping.Ml (FeatureExtractor, ONNX, Hybrid)
+         → MappingEngine → MappingResult
+XsltGen / Validation unchanged at domain boundary.
+```
+
+- **QuiptMapping.Ml** does not add new DTOs to Domain; it implements **IMatchScorer** and shares **FeatureExtractor** feature names with the Python training pipeline.
 
 ---
 
